@@ -1,1 +1,875 @@
 #nullable enable
+EvMa.JobConsole.Execution.Configuration.FixedWindowJobRateLimitOptions
+EvMa.JobConsole.Execution.Configuration.FixedWindowJobRateLimitOptions.FixedWindowJobRateLimitOptions() -> void
+EvMa.JobConsole.Execution.Configuration.FixedWindowJobRateLimitOptions.PermitLimit.get -> int
+EvMa.JobConsole.Execution.Configuration.FixedWindowJobRateLimitOptions.PermitLimit.set -> void
+EvMa.JobConsole.Execution.Configuration.FixedWindowJobRateLimitOptions.Window.get -> System.TimeSpan
+EvMa.JobConsole.Execution.Configuration.FixedWindowJobRateLimitOptions.Window.set -> void
+EvMa.JobConsole.Execution.Configuration.JobCategoryOptions
+EvMa.JobConsole.Execution.Configuration.JobCategoryOptions.JobCategoryOptions() -> void
+EvMa.JobConsole.Execution.Configuration.JobCategoryOptions.MaxConcurrency.get -> int?
+EvMa.JobConsole.Execution.Configuration.JobCategoryOptions.MaxConcurrency.set -> void
+EvMa.JobConsole.Execution.Configuration.JobCategoryOptions.Name.get -> string!
+EvMa.JobConsole.Execution.Configuration.JobCategoryOptions.Name.set -> void
+EvMa.JobConsole.Execution.Configuration.JobCategoryOptions.RateLimit.get -> EvMa.JobConsole.Execution.Configuration.JobRateLimitOptions?
+EvMa.JobConsole.Execution.Configuration.JobCategoryOptions.RateLimit.set -> void
+EvMa.JobConsole.Execution.Configuration.JobDependency
+EvMa.JobConsole.Execution.Configuration.JobDependency.AcceptedStates.get -> System.Collections.Immutable.ImmutableHashSet<EvMa.JobConsole.Execution.JobOperationState>!
+EvMa.JobConsole.Execution.Configuration.JobDependency.Handle.get -> EvMa.JobConsole.Execution.JobOperationHandleBase?
+EvMa.JobConsole.Execution.Configuration.JobDependency.JobDependency(EvMa.JobConsole.Execution.JobOperationHandleBase! operation, System.Collections.Generic.IEnumerable<EvMa.JobConsole.Execution.JobOperationState>? acceptedStates = null) -> void
+EvMa.JobConsole.Execution.Configuration.JobDependency.JobDependency(System.Guid operationId, System.Collections.Generic.IEnumerable<EvMa.JobConsole.Execution.JobOperationState>? acceptedStates = null) -> void
+EvMa.JobConsole.Execution.Configuration.JobDependency.OperationId.get -> System.Guid
+EvMa.JobConsole.Execution.Configuration.JobDependencyMode
+EvMa.JobConsole.Execution.Configuration.JobDependencyMode.All = 0 -> EvMa.JobConsole.Execution.Configuration.JobDependencyMode
+EvMa.JobConsole.Execution.Configuration.JobDependencyMode.Any = 1 -> EvMa.JobConsole.Execution.Configuration.JobDependencyMode
+EvMa.JobConsole.Execution.Configuration.JobDuplicatePolicy
+EvMa.JobConsole.Execution.Configuration.JobDuplicatePolicy.Allow = 0 -> EvMa.JobConsole.Execution.Configuration.JobDuplicatePolicy
+EvMa.JobConsole.Execution.Configuration.JobDuplicatePolicy.Reject = 1 -> EvMa.JobConsole.Execution.Configuration.JobDuplicatePolicy
+EvMa.JobConsole.Execution.Configuration.JobExecutionContextFlow
+EvMa.JobConsole.Execution.Configuration.JobExecutionContextFlow.Flow = 0 -> EvMa.JobConsole.Execution.Configuration.JobExecutionContextFlow
+EvMa.JobConsole.Execution.Configuration.JobExecutionContextFlow.Suppress = 1 -> EvMa.JobConsole.Execution.Configuration.JobExecutionContextFlow
+EvMa.JobConsole.Execution.Configuration.JobExecutorOptions
+EvMa.JobConsole.Execution.Configuration.JobExecutorOptions.AgingInterval.get -> System.TimeSpan
+EvMa.JobConsole.Execution.Configuration.JobExecutorOptions.AgingInterval.set -> void
+EvMa.JobConsole.Execution.Configuration.JobExecutorOptions.AgingPriorityIncrement.get -> int
+EvMa.JobConsole.Execution.Configuration.JobExecutorOptions.AgingPriorityIncrement.set -> void
+EvMa.JobConsole.Execution.Configuration.JobExecutorOptions.Categories.get -> System.Collections.Generic.IEnumerable<EvMa.JobConsole.Execution.Configuration.JobCategoryOptions!>!
+EvMa.JobConsole.Execution.Configuration.JobExecutorOptions.Categories.set -> void
+EvMa.JobConsole.Execution.Configuration.JobExecutorOptions.CategoryComparison.get -> System.StringComparison
+EvMa.JobConsole.Execution.Configuration.JobExecutorOptions.CategoryComparison.set -> void
+EvMa.JobConsole.Execution.Configuration.JobExecutorOptions.ContextFlow.get -> EvMa.JobConsole.Execution.Configuration.JobExecutionContextFlow
+EvMa.JobConsole.Execution.Configuration.JobExecutorOptions.ContextFlow.set -> void
+EvMa.JobConsole.Execution.Configuration.JobExecutorOptions.DuplicateKeyComparison.get -> System.StringComparison
+EvMa.JobConsole.Execution.Configuration.JobExecutorOptions.DuplicateKeyComparison.set -> void
+EvMa.JobConsole.Execution.Configuration.JobExecutorOptions.DuplicatePolicy.get -> EvMa.JobConsole.Execution.Configuration.JobDuplicatePolicy
+EvMa.JobConsole.Execution.Configuration.JobExecutorOptions.DuplicatePolicy.set -> void
+EvMa.JobConsole.Execution.Configuration.JobExecutorOptions.Hooks.get -> EvMa.JobConsole.Execution.Configuration.JobLifecycleHooks!
+EvMa.JobConsole.Execution.Configuration.JobExecutorOptions.Hooks.set -> void
+EvMa.JobConsole.Execution.Configuration.JobExecutorOptions.JobExecutorOptions() -> void
+EvMa.JobConsole.Execution.Configuration.JobExecutorOptions.MaxAdmissionWaiters.get -> int
+EvMa.JobConsole.Execution.Configuration.JobExecutorOptions.MaxAdmissionWaiters.set -> void
+EvMa.JobConsole.Execution.Configuration.JobExecutorOptions.MaxConcurrency.get -> int?
+EvMa.JobConsole.Execution.Configuration.JobExecutorOptions.MaxConcurrency.set -> void
+EvMa.JobConsole.Execution.Configuration.JobExecutorOptions.MaxImmediateChildRequests.get -> int
+EvMa.JobConsole.Execution.Configuration.JobExecutorOptions.MaxImmediateChildRequests.set -> void
+EvMa.JobConsole.Execution.Configuration.JobExecutorOptions.MutexKeyComparison.get -> System.StringComparison
+EvMa.JobConsole.Execution.Configuration.JobExecutorOptions.MutexKeyComparison.set -> void
+EvMa.JobConsole.Execution.Configuration.JobExecutorOptions.Notifications.get -> EvMa.JobConsole.Execution.Configuration.JobNotificationOptions!
+EvMa.JobConsole.Execution.Configuration.JobExecutorOptions.Notifications.set -> void
+EvMa.JobConsole.Execution.Configuration.JobExecutorOptions.OverflowMode.get -> EvMa.JobConsole.Execution.Configuration.JobOverflowMode
+EvMa.JobConsole.Execution.Configuration.JobExecutorOptions.OverflowMode.set -> void
+EvMa.JobConsole.Execution.Configuration.JobExecutorOptions.OverflowPolicy.get -> EvMa.JobConsole.Execution.Policies.IJobOverflowPolicy?
+EvMa.JobConsole.Execution.Configuration.JobExecutorOptions.OverflowPolicy.set -> void
+EvMa.JobConsole.Execution.Configuration.JobExecutorOptions.QueueCapacity.get -> int?
+EvMa.JobConsole.Execution.Configuration.JobExecutorOptions.QueueCapacity.set -> void
+EvMa.JobConsole.Execution.Configuration.JobExecutorOptions.RateLimit.get -> EvMa.JobConsole.Execution.Configuration.JobRateLimitOptions?
+EvMa.JobConsole.Execution.Configuration.JobExecutorOptions.RateLimit.set -> void
+EvMa.JobConsole.Execution.Configuration.JobExecutorOptions.ResourceComparison.get -> System.StringComparison
+EvMa.JobConsole.Execution.Configuration.JobExecutorOptions.ResourceComparison.set -> void
+EvMa.JobConsole.Execution.Configuration.JobExecutorOptions.ResourcePolicy.get -> EvMa.JobConsole.Execution.Policies.IJobResourcePolicy?
+EvMa.JobConsole.Execution.Configuration.JobExecutorOptions.ResourcePolicy.set -> void
+EvMa.JobConsole.Execution.Configuration.JobExecutorOptions.Resources.get -> System.Collections.Generic.IEnumerable<EvMa.JobConsole.Execution.Configuration.JobResourceOptions!>!
+EvMa.JobConsole.Execution.Configuration.JobExecutorOptions.Resources.set -> void
+EvMa.JobConsole.Execution.Configuration.JobExecutorOptions.SelectionPolicy.get -> EvMa.JobConsole.Execution.Policies.IJobSelectionPolicy?
+EvMa.JobConsole.Execution.Configuration.JobExecutorOptions.SelectionPolicy.set -> void
+EvMa.JobConsole.Execution.Configuration.JobExecutorOptions.StarvationMode.get -> EvMa.JobConsole.Execution.Configuration.JobStarvationMode
+EvMa.JobConsole.Execution.Configuration.JobExecutorOptions.StarvationMode.set -> void
+EvMa.JobConsole.Execution.Configuration.JobExecutorOptions.StarvationThreshold.get -> System.TimeSpan
+EvMa.JobConsole.Execution.Configuration.JobExecutorOptions.StarvationThreshold.set -> void
+EvMa.JobConsole.Execution.Configuration.JobExecutorOptions.TaskScheduler.get -> System.Threading.Tasks.TaskScheduler!
+EvMa.JobConsole.Execution.Configuration.JobExecutorOptions.TaskScheduler.set -> void
+EvMa.JobConsole.Execution.Configuration.JobExecutorOptions.TimeProvider.get -> System.TimeProvider!
+EvMa.JobConsole.Execution.Configuration.JobExecutorOptions.TimeProvider.set -> void
+EvMa.JobConsole.Execution.Configuration.JobExecutorOptions.UtcRecheckInterval.get -> System.TimeSpan
+EvMa.JobConsole.Execution.Configuration.JobExecutorOptions.UtcRecheckInterval.set -> void
+EvMa.JobConsole.Execution.Configuration.JobGroupFailurePolicy
+EvMa.JobConsole.Execution.Configuration.JobGroupFailurePolicy.CancelRemaining = 1 -> EvMa.JobConsole.Execution.Configuration.JobGroupFailurePolicy
+EvMa.JobConsole.Execution.Configuration.JobGroupFailurePolicy.Continue = 0 -> EvMa.JobConsole.Execution.Configuration.JobGroupFailurePolicy
+EvMa.JobConsole.Execution.Configuration.JobGroupOptions
+EvMa.JobConsole.Execution.Configuration.JobGroupOptions.FailurePolicy.get -> EvMa.JobConsole.Execution.Configuration.JobGroupFailurePolicy
+EvMa.JobConsole.Execution.Configuration.JobGroupOptions.FailurePolicy.set -> void
+EvMa.JobConsole.Execution.Configuration.JobGroupOptions.FailureTriggers.get -> System.Collections.Generic.IEnumerable<EvMa.JobConsole.Execution.JobOperationState>!
+EvMa.JobConsole.Execution.Configuration.JobGroupOptions.FailureTriggers.set -> void
+EvMa.JobConsole.Execution.Configuration.JobGroupOptions.Id.get -> System.Guid?
+EvMa.JobConsole.Execution.Configuration.JobGroupOptions.Id.set -> void
+EvMa.JobConsole.Execution.Configuration.JobGroupOptions.JobGroupOptions() -> void
+EvMa.JobConsole.Execution.Configuration.JobLifecycleHooks
+EvMa.JobConsole.Execution.Configuration.JobLifecycleHooks.AfterCancellation.get -> System.Collections.Generic.IEnumerable<System.Func<EvMa.JobConsole.Execution.JobExecutionContext!, EvMa.JobConsole.Execution.Policies.JobExecutionOutcome!, System.Threading.Tasks.Task!>!>!
+EvMa.JobConsole.Execution.Configuration.JobLifecycleHooks.AfterCancellation.set -> void
+EvMa.JobConsole.Execution.Configuration.JobLifecycleHooks.AfterFailure.get -> System.Collections.Generic.IEnumerable<System.Func<EvMa.JobConsole.Execution.JobExecutionContext!, EvMa.JobConsole.Execution.Policies.JobExecutionOutcome!, System.Threading.Tasks.Task!>!>!
+EvMa.JobConsole.Execution.Configuration.JobLifecycleHooks.AfterFailure.set -> void
+EvMa.JobConsole.Execution.Configuration.JobLifecycleHooks.AfterSuccess.get -> System.Collections.Generic.IEnumerable<System.Func<EvMa.JobConsole.Execution.JobExecutionContext!, EvMa.JobConsole.Execution.Policies.JobExecutionOutcome!, System.Threading.Tasks.Task!>!>!
+EvMa.JobConsole.Execution.Configuration.JobLifecycleHooks.AfterSuccess.set -> void
+EvMa.JobConsole.Execution.Configuration.JobLifecycleHooks.AfterTimeout.get -> System.Collections.Generic.IEnumerable<System.Func<EvMa.JobConsole.Execution.JobExecutionContext!, EvMa.JobConsole.Execution.Policies.JobExecutionOutcome!, System.Threading.Tasks.Task!>!>!
+EvMa.JobConsole.Execution.Configuration.JobLifecycleHooks.AfterTimeout.set -> void
+EvMa.JobConsole.Execution.Configuration.JobLifecycleHooks.BeforeExecution.get -> System.Collections.Generic.IEnumerable<System.Func<EvMa.JobConsole.Execution.JobExecutionContext!, System.Threading.Tasks.Task!>!>!
+EvMa.JobConsole.Execution.Configuration.JobLifecycleHooks.BeforeExecution.set -> void
+EvMa.JobConsole.Execution.Configuration.JobLifecycleHooks.JobLifecycleHooks() -> void
+EvMa.JobConsole.Execution.Configuration.JobNotificationOptions
+EvMa.JobConsole.Execution.Configuration.JobNotificationOptions.BufferCapacity.get -> int
+EvMa.JobConsole.Execution.Configuration.JobNotificationOptions.BufferCapacity.set -> void
+EvMa.JobConsole.Execution.Configuration.JobNotificationOptions.JobNotificationOptions() -> void
+EvMa.JobConsole.Execution.Configuration.JobNotificationOptions.MaxBufferCapacity.get -> int
+EvMa.JobConsole.Execution.Configuration.JobNotificationOptions.MaxBufferCapacity.set -> void
+EvMa.JobConsole.Execution.Configuration.JobNotificationOptions.MaxSubscribers.get -> int
+EvMa.JobConsole.Execution.Configuration.JobNotificationOptions.MaxSubscribers.set -> void
+EvMa.JobConsole.Execution.Configuration.JobOperationOptions
+EvMa.JobConsole.Execution.Configuration.JobOperationOptions.AttemptTimeout.get -> System.TimeSpan?
+EvMa.JobConsole.Execution.Configuration.JobOperationOptions.AttemptTimeout.set -> void
+EvMa.JobConsole.Execution.Configuration.JobOperationOptions.CancellationToken.get -> System.Threading.CancellationToken
+EvMa.JobConsole.Execution.Configuration.JobOperationOptions.CancellationToken.set -> void
+EvMa.JobConsole.Execution.Configuration.JobOperationOptions.Category.get -> string?
+EvMa.JobConsole.Execution.Configuration.JobOperationOptions.Category.set -> void
+EvMa.JobConsole.Execution.Configuration.JobOperationOptions.ContextFlow.get -> EvMa.JobConsole.Execution.Configuration.JobExecutionContextFlow?
+EvMa.JobConsole.Execution.Configuration.JobOperationOptions.ContextFlow.set -> void
+EvMa.JobConsole.Execution.Configuration.JobOperationOptions.Dependencies.get -> System.Collections.Generic.IEnumerable<EvMa.JobConsole.Execution.Configuration.JobDependency!>!
+EvMa.JobConsole.Execution.Configuration.JobOperationOptions.Dependencies.set -> void
+EvMa.JobConsole.Execution.Configuration.JobOperationOptions.DependencyMode.get -> EvMa.JobConsole.Execution.Configuration.JobDependencyMode
+EvMa.JobConsole.Execution.Configuration.JobOperationOptions.DependencyMode.set -> void
+EvMa.JobConsole.Execution.Configuration.JobOperationOptions.DuplicateKey.get -> string?
+EvMa.JobConsole.Execution.Configuration.JobOperationOptions.DuplicateKey.set -> void
+EvMa.JobConsole.Execution.Configuration.JobOperationOptions.GroupId.get -> System.Guid?
+EvMa.JobConsole.Execution.Configuration.JobOperationOptions.GroupId.set -> void
+EvMa.JobConsole.Execution.Configuration.JobOperationOptions.Hooks.get -> EvMa.JobConsole.Execution.Configuration.JobLifecycleHooks!
+EvMa.JobConsole.Execution.Configuration.JobOperationOptions.Hooks.set -> void
+EvMa.JobConsole.Execution.Configuration.JobOperationOptions.Id.get -> System.Guid?
+EvMa.JobConsole.Execution.Configuration.JobOperationOptions.Id.set -> void
+EvMa.JobConsole.Execution.Configuration.JobOperationOptions.JobOperationOptions() -> void
+EvMa.JobConsole.Execution.Configuration.JobOperationOptions.MutexKey.get -> string?
+EvMa.JobConsole.Execution.Configuration.JobOperationOptions.MutexKey.set -> void
+EvMa.JobConsole.Execution.Configuration.JobOperationOptions.NotBefore.get -> System.DateTimeOffset?
+EvMa.JobConsole.Execution.Configuration.JobOperationOptions.NotBefore.set -> void
+EvMa.JobConsole.Execution.Configuration.JobOperationOptions.OperationDeadline.get -> System.DateTimeOffset?
+EvMa.JobConsole.Execution.Configuration.JobOperationOptions.OperationDeadline.set -> void
+EvMa.JobConsole.Execution.Configuration.JobOperationOptions.Priority.get -> int
+EvMa.JobConsole.Execution.Configuration.JobOperationOptions.Priority.set -> void
+EvMa.JobConsole.Execution.Configuration.JobOperationOptions.QueueTimeout.get -> System.TimeSpan?
+EvMa.JobConsole.Execution.Configuration.JobOperationOptions.QueueTimeout.set -> void
+EvMa.JobConsole.Execution.Configuration.JobOperationOptions.ResourceOwnership.get -> EvMa.JobConsole.Execution.Configuration.JobResourceOwnership
+EvMa.JobConsole.Execution.Configuration.JobOperationOptions.ResourceOwnership.set -> void
+EvMa.JobConsole.Execution.Configuration.JobOperationOptions.Resources.get -> System.Collections.Generic.IEnumerable<EvMa.JobConsole.Execution.Configuration.JobResourceRequirement!>!
+EvMa.JobConsole.Execution.Configuration.JobOperationOptions.Resources.set -> void
+EvMa.JobConsole.Execution.Configuration.JobOperationOptions.Retry.get -> EvMa.JobConsole.Execution.Configuration.JobRetryOptions!
+EvMa.JobConsole.Execution.Configuration.JobOperationOptions.Retry.set -> void
+EvMa.JobConsole.Execution.Configuration.JobOperationOptions.StartDeadline.get -> System.DateTimeOffset?
+EvMa.JobConsole.Execution.Configuration.JobOperationOptions.StartDeadline.set -> void
+EvMa.JobConsole.Execution.Configuration.JobOperationOptions.TaskScheduler.get -> System.Threading.Tasks.TaskScheduler?
+EvMa.JobConsole.Execution.Configuration.JobOperationOptions.TaskScheduler.set -> void
+EvMa.JobConsole.Execution.Configuration.JobOperationOptions.UnsatisfiedDependencyPolicy.get -> EvMa.JobConsole.Execution.Configuration.JobUnsatisfiedDependencyPolicy
+EvMa.JobConsole.Execution.Configuration.JobOperationOptions.UnsatisfiedDependencyPolicy.set -> void
+EvMa.JobConsole.Execution.Configuration.JobOverflowMode
+EvMa.JobConsole.Execution.Configuration.JobOverflowMode.Custom = 2 -> EvMa.JobConsole.Execution.Configuration.JobOverflowMode
+EvMa.JobConsole.Execution.Configuration.JobOverflowMode.Reject = 0 -> EvMa.JobConsole.Execution.Configuration.JobOverflowMode
+EvMa.JobConsole.Execution.Configuration.JobOverflowMode.Wait = 1 -> EvMa.JobConsole.Execution.Configuration.JobOverflowMode
+EvMa.JobConsole.Execution.Configuration.JobRateLimitOptions
+EvMa.JobConsole.Execution.Configuration.JobResourceOptions
+EvMa.JobConsole.Execution.Configuration.JobResourceOptions.Capacity.get -> long
+EvMa.JobConsole.Execution.Configuration.JobResourceOptions.Capacity.set -> void
+EvMa.JobConsole.Execution.Configuration.JobResourceOptions.JobResourceOptions() -> void
+EvMa.JobConsole.Execution.Configuration.JobResourceOptions.Name.get -> string!
+EvMa.JobConsole.Execution.Configuration.JobResourceOptions.Name.set -> void
+EvMa.JobConsole.Execution.Configuration.JobResourceOwnership
+EvMa.JobConsole.Execution.Configuration.JobResourceOwnership.Attempt = 0 -> EvMa.JobConsole.Execution.Configuration.JobResourceOwnership
+EvMa.JobConsole.Execution.Configuration.JobResourceOwnership.Operation = 1 -> EvMa.JobConsole.Execution.Configuration.JobResourceOwnership
+EvMa.JobConsole.Execution.Configuration.JobResourceRequirement
+EvMa.JobConsole.Execution.Configuration.JobResourceRequirement.Amount.get -> long
+EvMa.JobConsole.Execution.Configuration.JobResourceRequirement.JobResourceRequirement(string! name, long amount) -> void
+EvMa.JobConsole.Execution.Configuration.JobResourceRequirement.Name.get -> string!
+EvMa.JobConsole.Execution.Configuration.JobRetryDelayMode
+EvMa.JobConsole.Execution.Configuration.JobRetryDelayMode.Exponential = 3 -> EvMa.JobConsole.Execution.Configuration.JobRetryDelayMode
+EvMa.JobConsole.Execution.Configuration.JobRetryDelayMode.Fixed = 1 -> EvMa.JobConsole.Execution.Configuration.JobRetryDelayMode
+EvMa.JobConsole.Execution.Configuration.JobRetryDelayMode.Immediate = 0 -> EvMa.JobConsole.Execution.Configuration.JobRetryDelayMode
+EvMa.JobConsole.Execution.Configuration.JobRetryDelayMode.Linear = 2 -> EvMa.JobConsole.Execution.Configuration.JobRetryDelayMode
+EvMa.JobConsole.Execution.Configuration.JobRetryJitter
+EvMa.JobConsole.Execution.Configuration.JobRetryJitter.Full = 1 -> EvMa.JobConsole.Execution.Configuration.JobRetryJitter
+EvMa.JobConsole.Execution.Configuration.JobRetryJitter.None = 0 -> EvMa.JobConsole.Execution.Configuration.JobRetryJitter
+EvMa.JobConsole.Execution.Configuration.JobRetryOptions
+EvMa.JobConsole.Execution.Configuration.JobRetryOptions.Delay.get -> System.TimeSpan
+EvMa.JobConsole.Execution.Configuration.JobRetryOptions.Delay.set -> void
+EvMa.JobConsole.Execution.Configuration.JobRetryOptions.DelayMode.get -> EvMa.JobConsole.Execution.Configuration.JobRetryDelayMode
+EvMa.JobConsole.Execution.Configuration.JobRetryOptions.DelayMode.set -> void
+EvMa.JobConsole.Execution.Configuration.JobRetryOptions.Jitter.get -> EvMa.JobConsole.Execution.Configuration.JobRetryJitter
+EvMa.JobConsole.Execution.Configuration.JobRetryOptions.Jitter.set -> void
+EvMa.JobConsole.Execution.Configuration.JobRetryOptions.JobRetryOptions() -> void
+EvMa.JobConsole.Execution.Configuration.JobRetryOptions.MaxAttempts.get -> int
+EvMa.JobConsole.Execution.Configuration.JobRetryOptions.MaxAttempts.set -> void
+EvMa.JobConsole.Execution.Configuration.JobRetryOptions.MaxDelay.get -> System.TimeSpan
+EvMa.JobConsole.Execution.Configuration.JobRetryOptions.MaxDelay.set -> void
+EvMa.JobConsole.Execution.Configuration.JobRetryOptions.Policy.get -> EvMa.JobConsole.Execution.Policies.IJobRetryPolicy?
+EvMa.JobConsole.Execution.Configuration.JobRetryOptions.Policy.set -> void
+EvMa.JobConsole.Execution.Configuration.JobRetryOptions.RetryCleanupFailures.get -> bool
+EvMa.JobConsole.Execution.Configuration.JobRetryOptions.RetryCleanupFailures.set -> void
+EvMa.JobConsole.Execution.Configuration.JobRetryOptions.RetryHookFailures.get -> bool
+EvMa.JobConsole.Execution.Configuration.JobRetryOptions.RetryHookFailures.set -> void
+EvMa.JobConsole.Execution.Configuration.JobRetryOptions.RetryTimeouts.get -> bool
+EvMa.JobConsole.Execution.Configuration.JobRetryOptions.RetryTimeouts.set -> void
+EvMa.JobConsole.Execution.Configuration.JobStarvationMode
+EvMa.JobConsole.Execution.Configuration.JobStarvationMode.Aging = 1 -> EvMa.JobConsole.Execution.Configuration.JobStarvationMode
+EvMa.JobConsole.Execution.Configuration.JobStarvationMode.None = 0 -> EvMa.JobConsole.Execution.Configuration.JobStarvationMode
+EvMa.JobConsole.Execution.Configuration.JobStarvationMode.Reservation = 2 -> EvMa.JobConsole.Execution.Configuration.JobStarvationMode
+EvMa.JobConsole.Execution.Configuration.JobUnsatisfiedDependencyPolicy
+EvMa.JobConsole.Execution.Configuration.JobUnsatisfiedDependencyPolicy.Fault = 1 -> EvMa.JobConsole.Execution.Configuration.JobUnsatisfiedDependencyPolicy
+EvMa.JobConsole.Execution.Configuration.JobUnsatisfiedDependencyPolicy.Skip = 0 -> EvMa.JobConsole.Execution.Configuration.JobUnsatisfiedDependencyPolicy
+EvMa.JobConsole.Execution.Configuration.SlidingWindowJobRateLimitOptions
+EvMa.JobConsole.Execution.Configuration.SlidingWindowJobRateLimitOptions.PermitLimit.get -> int
+EvMa.JobConsole.Execution.Configuration.SlidingWindowJobRateLimitOptions.PermitLimit.set -> void
+EvMa.JobConsole.Execution.Configuration.SlidingWindowJobRateLimitOptions.SegmentsPerWindow.get -> int
+EvMa.JobConsole.Execution.Configuration.SlidingWindowJobRateLimitOptions.SegmentsPerWindow.set -> void
+EvMa.JobConsole.Execution.Configuration.SlidingWindowJobRateLimitOptions.SlidingWindowJobRateLimitOptions() -> void
+EvMa.JobConsole.Execution.Configuration.SlidingWindowJobRateLimitOptions.Window.get -> System.TimeSpan
+EvMa.JobConsole.Execution.Configuration.SlidingWindowJobRateLimitOptions.Window.set -> void
+EvMa.JobConsole.Execution.Configuration.TokenBucketJobRateLimitOptions
+EvMa.JobConsole.Execution.Configuration.TokenBucketJobRateLimitOptions.ReplenishmentPeriod.get -> System.TimeSpan
+EvMa.JobConsole.Execution.Configuration.TokenBucketJobRateLimitOptions.ReplenishmentPeriod.set -> void
+EvMa.JobConsole.Execution.Configuration.TokenBucketJobRateLimitOptions.TokenBucketJobRateLimitOptions() -> void
+EvMa.JobConsole.Execution.Configuration.TokenBucketJobRateLimitOptions.TokenLimit.get -> int
+EvMa.JobConsole.Execution.Configuration.TokenBucketJobRateLimitOptions.TokenLimit.set -> void
+EvMa.JobConsole.Execution.Configuration.TokenBucketJobRateLimitOptions.TokensPerPeriod.get -> int
+EvMa.JobConsole.Execution.Configuration.TokenBucketJobRateLimitOptions.TokensPerPeriod.set -> void
+EvMa.JobConsole.Execution.DependencyInjection.JobExecutorServiceCollectionExtensions
+EvMa.JobConsole.Execution.DependencyNotSatisfiedException
+EvMa.JobConsole.Execution.DependencyNotSatisfiedException.DependencyNotSatisfiedException(System.Guid operationId, EvMa.JobConsole.Execution.Configuration.JobDependencyMode mode, System.Collections.Immutable.ImmutableArray<EvMa.JobConsole.Execution.JobDependencyOutcome!> outcomes) -> void
+EvMa.JobConsole.Execution.DependencyNotSatisfiedException.Mode.get -> EvMa.JobConsole.Execution.Configuration.JobDependencyMode
+EvMa.JobConsole.Execution.DependencyNotSatisfiedException.OperationId.get -> System.Guid
+EvMa.JobConsole.Execution.DependencyNotSatisfiedException.Outcomes.get -> System.Collections.Immutable.ImmutableArray<EvMa.JobConsole.Execution.JobDependencyOutcome!>
+EvMa.JobConsole.Execution.Diagnostics.JobCategorySnapshot
+EvMa.JobConsole.Execution.Diagnostics.JobCategorySnapshot.AvailableSlots.get -> long?
+EvMa.JobConsole.Execution.Diagnostics.JobCategorySnapshot.CapturedAt.get -> System.DateTimeOffset
+EvMa.JobConsole.Execution.Diagnostics.JobCategorySnapshot.CapturedAt.init -> void
+EvMa.JobConsole.Execution.Diagnostics.JobCategorySnapshot.ExecutorId.get -> System.Guid
+EvMa.JobConsole.Execution.Diagnostics.JobCategorySnapshot.ExecutorId.init -> void
+EvMa.JobConsole.Execution.Diagnostics.JobCategorySnapshot.IsOvercommitted.get -> bool
+EvMa.JobConsole.Execution.Diagnostics.JobCategorySnapshot.MaxConcurrency.get -> int?
+EvMa.JobConsole.Execution.Diagnostics.JobCategorySnapshot.MaxConcurrency.init -> void
+EvMa.JobConsole.Execution.Diagnostics.JobCategorySnapshot.Name.get -> string?
+EvMa.JobConsole.Execution.Diagnostics.JobCategorySnapshot.Name.init -> void
+EvMa.JobConsole.Execution.Diagnostics.JobCategorySnapshot.PendingCount.get -> long
+EvMa.JobConsole.Execution.Diagnostics.JobCategorySnapshot.PendingCount.init -> void
+EvMa.JobConsole.Execution.Diagnostics.JobCategorySnapshot.RunningCount.get -> long
+EvMa.JobConsole.Execution.Diagnostics.JobCategorySnapshot.RunningCount.init -> void
+EvMa.JobConsole.Execution.Diagnostics.JobCategorySnapshot.StateVersion.get -> long
+EvMa.JobConsole.Execution.Diagnostics.JobCategorySnapshot.StateVersion.init -> void
+EvMa.JobConsole.Execution.Diagnostics.JobExecutorSnapshot
+EvMa.JobConsole.Execution.Diagnostics.JobExecutorSnapshot.AdmissionWaiterCount.get -> int
+EvMa.JobConsole.Execution.Diagnostics.JobExecutorSnapshot.AdmissionWaiterCount.init -> void
+EvMa.JobConsole.Execution.Diagnostics.JobExecutorSnapshot.CapturedAt.get -> System.DateTimeOffset
+EvMa.JobConsole.Execution.Diagnostics.JobExecutorSnapshot.CapturedAt.init -> void
+EvMa.JobConsole.Execution.Diagnostics.JobExecutorSnapshot.ExecutorId.get -> System.Guid
+EvMa.JobConsole.Execution.Diagnostics.JobExecutorSnapshot.ExecutorId.init -> void
+EvMa.JobConsole.Execution.Diagnostics.JobExecutorSnapshot.HasFatalFailure.get -> bool
+EvMa.JobConsole.Execution.Diagnostics.JobExecutorSnapshot.HasFatalFailure.init -> void
+EvMa.JobConsole.Execution.Diagnostics.JobExecutorSnapshot.IsAdmissionOpen.get -> bool
+EvMa.JobConsole.Execution.Diagnostics.JobExecutorSnapshot.IsAdmissionOpen.init -> void
+EvMa.JobConsole.Execution.Diagnostics.JobExecutorSnapshot.IsIdle.get -> bool
+EvMa.JobConsole.Execution.Diagnostics.JobExecutorSnapshot.IsPaused.get -> bool
+EvMa.JobConsole.Execution.Diagnostics.JobExecutorSnapshot.IsPaused.init -> void
+EvMa.JobConsole.Execution.Diagnostics.JobExecutorSnapshot.IsQueueEmpty.get -> bool
+EvMa.JobConsole.Execution.Diagnostics.JobExecutorSnapshot.MaxConcurrency.get -> int?
+EvMa.JobConsole.Execution.Diagnostics.JobExecutorSnapshot.MaxConcurrency.init -> void
+EvMa.JobConsole.Execution.Diagnostics.JobExecutorSnapshot.PendingCount.get -> long
+EvMa.JobConsole.Execution.Diagnostics.JobExecutorSnapshot.PendingCount.init -> void
+EvMa.JobConsole.Execution.Diagnostics.JobExecutorSnapshot.QueueCapacity.get -> int?
+EvMa.JobConsole.Execution.Diagnostics.JobExecutorSnapshot.QueueCapacity.init -> void
+EvMa.JobConsole.Execution.Diagnostics.JobExecutorSnapshot.RunningCount.get -> long
+EvMa.JobConsole.Execution.Diagnostics.JobExecutorSnapshot.RunningCount.init -> void
+EvMa.JobConsole.Execution.Diagnostics.JobExecutorSnapshot.ShutdownPolicy.get -> EvMa.JobConsole.Execution.JobShutdownPolicy?
+EvMa.JobConsole.Execution.Diagnostics.JobExecutorSnapshot.ShutdownPolicy.init -> void
+EvMa.JobConsole.Execution.Diagnostics.JobExecutorSnapshot.State.get -> EvMa.JobConsole.Execution.JobExecutorState
+EvMa.JobConsole.Execution.Diagnostics.JobExecutorSnapshot.State.init -> void
+EvMa.JobConsole.Execution.Diagnostics.JobExecutorSnapshot.StateVersion.get -> long
+EvMa.JobConsole.Execution.Diagnostics.JobExecutorSnapshot.StateVersion.init -> void
+EvMa.JobConsole.Execution.Diagnostics.JobGroupSnapshot
+EvMa.JobConsole.Execution.Diagnostics.JobGroupSnapshot.AcceptedCount.get -> long
+EvMa.JobConsole.Execution.Diagnostics.JobGroupSnapshot.AcceptedCount.init -> void
+EvMa.JobConsole.Execution.Diagnostics.JobGroupSnapshot.CanceledCount.get -> long
+EvMa.JobConsole.Execution.Diagnostics.JobGroupSnapshot.CanceledCount.init -> void
+EvMa.JobConsole.Execution.Diagnostics.JobGroupSnapshot.CapturedAt.get -> System.DateTimeOffset
+EvMa.JobConsole.Execution.Diagnostics.JobGroupSnapshot.CapturedAt.init -> void
+EvMa.JobConsole.Execution.Diagnostics.JobGroupSnapshot.CompletedCount.get -> long
+EvMa.JobConsole.Execution.Diagnostics.JobGroupSnapshot.ExecutorId.get -> System.Guid
+EvMa.JobConsole.Execution.Diagnostics.JobGroupSnapshot.ExecutorId.init -> void
+EvMa.JobConsole.Execution.Diagnostics.JobGroupSnapshot.FaultedCount.get -> long
+EvMa.JobConsole.Execution.Diagnostics.JobGroupSnapshot.FaultedCount.init -> void
+EvMa.JobConsole.Execution.Diagnostics.JobGroupSnapshot.GroupId.get -> System.Guid
+EvMa.JobConsole.Execution.Diagnostics.JobGroupSnapshot.GroupId.init -> void
+EvMa.JobConsole.Execution.Diagnostics.JobGroupSnapshot.IsCancellationRequested.get -> bool
+EvMa.JobConsole.Execution.Diagnostics.JobGroupSnapshot.IsCancellationRequested.init -> void
+EvMa.JobConsole.Execution.Diagnostics.JobGroupSnapshot.IsPaused.get -> bool
+EvMa.JobConsole.Execution.Diagnostics.JobGroupSnapshot.IsPaused.init -> void
+EvMa.JobConsole.Execution.Diagnostics.JobGroupSnapshot.PendingCount.get -> long
+EvMa.JobConsole.Execution.Diagnostics.JobGroupSnapshot.PendingCount.init -> void
+EvMa.JobConsole.Execution.Diagnostics.JobGroupSnapshot.RunningCount.get -> long
+EvMa.JobConsole.Execution.Diagnostics.JobGroupSnapshot.RunningCount.init -> void
+EvMa.JobConsole.Execution.Diagnostics.JobGroupSnapshot.SkippedCount.get -> long
+EvMa.JobConsole.Execution.Diagnostics.JobGroupSnapshot.SkippedCount.init -> void
+EvMa.JobConsole.Execution.Diagnostics.JobGroupSnapshot.State.get -> EvMa.JobConsole.Execution.JobGroupState
+EvMa.JobConsole.Execution.Diagnostics.JobGroupSnapshot.State.init -> void
+EvMa.JobConsole.Execution.Diagnostics.JobGroupSnapshot.StateVersion.get -> long
+EvMa.JobConsole.Execution.Diagnostics.JobGroupSnapshot.StateVersion.init -> void
+EvMa.JobConsole.Execution.Diagnostics.JobGroupSnapshot.SucceededCount.get -> long
+EvMa.JobConsole.Execution.Diagnostics.JobGroupSnapshot.SucceededCount.init -> void
+EvMa.JobConsole.Execution.Diagnostics.JobGroupSnapshot.TimedOutCount.get -> long
+EvMa.JobConsole.Execution.Diagnostics.JobGroupSnapshot.TimedOutCount.init -> void
+EvMa.JobConsole.Execution.Diagnostics.JobGroupSnapshot.UnfinishedCount.get -> long
+EvMa.JobConsole.Execution.Diagnostics.JobOperationSnapshot
+EvMa.JobConsole.Execution.Diagnostics.JobOperationSnapshot.AcceptedAt.get -> System.DateTimeOffset
+EvMa.JobConsole.Execution.Diagnostics.JobOperationSnapshot.AcceptedAt.init -> void
+EvMa.JobConsole.Execution.Diagnostics.JobOperationSnapshot.AdditionalReasons.get -> System.Collections.Immutable.ImmutableArray<EvMa.JobConsole.Execution.JobTerminationReason>
+EvMa.JobConsole.Execution.Diagnostics.JobOperationSnapshot.AdditionalReasons.init -> void
+EvMa.JobConsole.Execution.Diagnostics.JobOperationSnapshot.AttemptNumber.get -> int
+EvMa.JobConsole.Execution.Diagnostics.JobOperationSnapshot.AttemptNumber.init -> void
+EvMa.JobConsole.Execution.Diagnostics.JobOperationSnapshot.CapturedAt.get -> System.DateTimeOffset
+EvMa.JobConsole.Execution.Diagnostics.JobOperationSnapshot.CapturedAt.init -> void
+EvMa.JobConsole.Execution.Diagnostics.JobOperationSnapshot.Category.get -> string?
+EvMa.JobConsole.Execution.Diagnostics.JobOperationSnapshot.Category.init -> void
+EvMa.JobConsole.Execution.Diagnostics.JobOperationSnapshot.CompletedAt.get -> System.DateTimeOffset?
+EvMa.JobConsole.Execution.Diagnostics.JobOperationSnapshot.CompletedAt.init -> void
+EvMa.JobConsole.Execution.Diagnostics.JobOperationSnapshot.ExecutorId.get -> System.Guid
+EvMa.JobConsole.Execution.Diagnostics.JobOperationSnapshot.ExecutorId.init -> void
+EvMa.JobConsole.Execution.Diagnostics.JobOperationSnapshot.FirstStartedAt.get -> System.DateTimeOffset?
+EvMa.JobConsole.Execution.Diagnostics.JobOperationSnapshot.FirstStartedAt.init -> void
+EvMa.JobConsole.Execution.Diagnostics.JobOperationSnapshot.GroupId.get -> System.Guid?
+EvMa.JobConsole.Execution.Diagnostics.JobOperationSnapshot.GroupId.init -> void
+EvMa.JobConsole.Execution.Diagnostics.JobOperationSnapshot.IsCancellationRequested.get -> bool
+EvMa.JobConsole.Execution.Diagnostics.JobOperationSnapshot.IsCancellationRequested.init -> void
+EvMa.JobConsole.Execution.Diagnostics.JobOperationSnapshot.LastAttemptStartedAt.get -> System.DateTimeOffset?
+EvMa.JobConsole.Execution.Diagnostics.JobOperationSnapshot.LastAttemptStartedAt.init -> void
+EvMa.JobConsole.Execution.Diagnostics.JobOperationSnapshot.MaxAttempts.get -> int
+EvMa.JobConsole.Execution.Diagnostics.JobOperationSnapshot.MaxAttempts.init -> void
+EvMa.JobConsole.Execution.Diagnostics.JobOperationSnapshot.NextRetryAt.get -> System.DateTimeOffset?
+EvMa.JobConsole.Execution.Diagnostics.JobOperationSnapshot.NextRetryAt.init -> void
+EvMa.JobConsole.Execution.Diagnostics.JobOperationSnapshot.NotBefore.get -> System.DateTimeOffset?
+EvMa.JobConsole.Execution.Diagnostics.JobOperationSnapshot.NotBefore.init -> void
+EvMa.JobConsole.Execution.Diagnostics.JobOperationSnapshot.OperationDeadline.get -> System.DateTimeOffset?
+EvMa.JobConsole.Execution.Diagnostics.JobOperationSnapshot.OperationDeadline.init -> void
+EvMa.JobConsole.Execution.Diagnostics.JobOperationSnapshot.OperationId.get -> System.Guid
+EvMa.JobConsole.Execution.Diagnostics.JobOperationSnapshot.OperationId.init -> void
+EvMa.JobConsole.Execution.Diagnostics.JobOperationSnapshot.ParentOperationId.get -> System.Guid?
+EvMa.JobConsole.Execution.Diagnostics.JobOperationSnapshot.ParentOperationId.init -> void
+EvMa.JobConsole.Execution.Diagnostics.JobOperationSnapshot.PrimaryReason.get -> EvMa.JobConsole.Execution.JobTerminationReason?
+EvMa.JobConsole.Execution.Diagnostics.JobOperationSnapshot.PrimaryReason.init -> void
+EvMa.JobConsole.Execution.Diagnostics.JobOperationSnapshot.Priority.get -> int
+EvMa.JobConsole.Execution.Diagnostics.JobOperationSnapshot.Priority.init -> void
+EvMa.JobConsole.Execution.Diagnostics.JobOperationSnapshot.StartDeadline.get -> System.DateTimeOffset?
+EvMa.JobConsole.Execution.Diagnostics.JobOperationSnapshot.StartDeadline.init -> void
+EvMa.JobConsole.Execution.Diagnostics.JobOperationSnapshot.State.get -> EvMa.JobConsole.Execution.JobOperationState
+EvMa.JobConsole.Execution.Diagnostics.JobOperationSnapshot.State.init -> void
+EvMa.JobConsole.Execution.Diagnostics.JobOperationSnapshot.StateVersion.get -> long
+EvMa.JobConsole.Execution.Diagnostics.JobOperationSnapshot.StateVersion.init -> void
+EvMa.JobConsole.Execution.Diagnostics.JobOperationSnapshot.WaitingReasons.get -> System.Collections.Immutable.ImmutableArray<EvMa.JobConsole.Execution.Diagnostics.JobWaitingDetail!>
+EvMa.JobConsole.Execution.Diagnostics.JobOperationSnapshot.WaitingReasons.init -> void
+EvMa.JobConsole.Execution.Diagnostics.JobResourceSnapshot
+EvMa.JobConsole.Execution.Diagnostics.JobResourceSnapshot.Available.get -> long
+EvMa.JobConsole.Execution.Diagnostics.JobResourceSnapshot.Capacity.get -> long
+EvMa.JobConsole.Execution.Diagnostics.JobResourceSnapshot.Capacity.init -> void
+EvMa.JobConsole.Execution.Diagnostics.JobResourceSnapshot.CapturedAt.get -> System.DateTimeOffset
+EvMa.JobConsole.Execution.Diagnostics.JobResourceSnapshot.CapturedAt.init -> void
+EvMa.JobConsole.Execution.Diagnostics.JobResourceSnapshot.ExecutorId.get -> System.Guid
+EvMa.JobConsole.Execution.Diagnostics.JobResourceSnapshot.ExecutorId.init -> void
+EvMa.JobConsole.Execution.Diagnostics.JobResourceSnapshot.IsOvercommitted.get -> bool
+EvMa.JobConsole.Execution.Diagnostics.JobResourceSnapshot.Name.get -> string!
+EvMa.JobConsole.Execution.Diagnostics.JobResourceSnapshot.Name.init -> void
+EvMa.JobConsole.Execution.Diagnostics.JobResourceSnapshot.Occupied.get -> long
+EvMa.JobConsole.Execution.Diagnostics.JobResourceSnapshot.Occupied.init -> void
+EvMa.JobConsole.Execution.Diagnostics.JobResourceSnapshot.StateVersion.get -> long
+EvMa.JobConsole.Execution.Diagnostics.JobResourceSnapshot.StateVersion.init -> void
+EvMa.JobConsole.Execution.Diagnostics.JobWaitingDetail
+EvMa.JobConsole.Execution.Diagnostics.JobWaitingDetail.Available.get -> long?
+EvMa.JobConsole.Execution.Diagnostics.JobWaitingDetail.Category.get -> string?
+EvMa.JobConsole.Execution.Diagnostics.JobWaitingDetail.DependencyIds.get -> System.Collections.Immutable.ImmutableArray<System.Guid>
+EvMa.JobConsole.Execution.Diagnostics.JobWaitingDetail.GroupId.get -> System.Guid?
+EvMa.JobConsole.Execution.Diagnostics.JobWaitingDetail.Limit.get -> long?
+EvMa.JobConsole.Execution.Diagnostics.JobWaitingDetail.MutexKey.get -> string?
+EvMa.JobConsole.Execution.Diagnostics.JobWaitingDetail.Occupied.get -> long?
+EvMa.JobConsole.Execution.Diagnostics.JobWaitingDetail.Reason.get -> EvMa.JobConsole.Execution.Diagnostics.JobWaitingReason
+EvMa.JobConsole.Execution.Diagnostics.JobWaitingDetail.Requested.get -> long?
+EvMa.JobConsole.Execution.Diagnostics.JobWaitingDetail.ReservationBeneficiaryId.get -> System.Guid?
+EvMa.JobConsole.Execution.Diagnostics.JobWaitingDetail.ResourceName.get -> string?
+EvMa.JobConsole.Execution.Diagnostics.JobWaitingDetail.Until.get -> System.DateTimeOffset?
+EvMa.JobConsole.Execution.Diagnostics.JobWaitingReason
+EvMa.JobConsole.Execution.Diagnostics.JobWaitingReason.AwaitingDispatch = 14 -> EvMa.JobConsole.Execution.Diagnostics.JobWaitingReason
+EvMa.JobConsole.Execution.Diagnostics.JobWaitingReason.CategoryConcurrencyLimit = 6 -> EvMa.JobConsole.Execution.Diagnostics.JobWaitingReason
+EvMa.JobConsole.Execution.Diagnostics.JobWaitingReason.CategoryRateLimit = 10 -> EvMa.JobConsole.Execution.Diagnostics.JobWaitingReason
+EvMa.JobConsole.Execution.Diagnostics.JobWaitingReason.Dependencies = 4 -> EvMa.JobConsole.Execution.Diagnostics.JobWaitingReason
+EvMa.JobConsole.Execution.Diagnostics.JobWaitingReason.ExecutorPaused = 0 -> EvMa.JobConsole.Execution.Diagnostics.JobWaitingReason
+EvMa.JobConsole.Execution.Diagnostics.JobWaitingReason.GlobalConcurrencyLimit = 5 -> EvMa.JobConsole.Execution.Diagnostics.JobWaitingReason
+EvMa.JobConsole.Execution.Diagnostics.JobWaitingReason.GlobalRateLimit = 9 -> EvMa.JobConsole.Execution.Diagnostics.JobWaitingReason
+EvMa.JobConsole.Execution.Diagnostics.JobWaitingReason.GroupPaused = 1 -> EvMa.JobConsole.Execution.Diagnostics.JobWaitingReason
+EvMa.JobConsole.Execution.Diagnostics.JobWaitingReason.MutualExclusion = 7 -> EvMa.JobConsole.Execution.Diagnostics.JobWaitingReason
+EvMa.JobConsole.Execution.Diagnostics.JobWaitingReason.ResourcePolicy = 13 -> EvMa.JobConsole.Execution.Diagnostics.JobWaitingReason
+EvMa.JobConsole.Execution.Diagnostics.JobWaitingReason.ResourceUnavailable = 8 -> EvMa.JobConsole.Execution.Diagnostics.JobWaitingReason
+EvMa.JobConsole.Execution.Diagnostics.JobWaitingReason.RetryDelay = 3 -> EvMa.JobConsole.Execution.Diagnostics.JobWaitingReason
+EvMa.JobConsole.Execution.Diagnostics.JobWaitingReason.ScheduledStart = 2 -> EvMa.JobConsole.Execution.Diagnostics.JobWaitingReason
+EvMa.JobConsole.Execution.Diagnostics.JobWaitingReason.SelectionPolicy = 12 -> EvMa.JobConsole.Execution.Diagnostics.JobWaitingReason
+EvMa.JobConsole.Execution.Diagnostics.JobWaitingReason.StarvationReservation = 11 -> EvMa.JobConsole.Execution.Diagnostics.JobWaitingReason
+EvMa.JobConsole.Execution.Hosting.JobExecutorHostingExtensions
+EvMa.JobConsole.Execution.IJobExecutor
+EvMa.JobConsole.Execution.IJobExecutor.Cancel(EvMa.JobConsole.Execution.JobOperationHandleBase! handle) -> EvMa.JobConsole.Execution.JobCommandResult!
+EvMa.JobConsole.Execution.IJobExecutor.Cancel(System.Guid operationId) -> EvMa.JobConsole.Execution.JobCommandResult!
+EvMa.JobConsole.Execution.IJobExecutor.CancelGroup(EvMa.JobConsole.Execution.JobGroupHandle! handle) -> EvMa.JobConsole.Execution.JobCommandResult!
+EvMa.JobConsole.Execution.IJobExecutor.CancelGroup(System.Guid groupId) -> EvMa.JobConsole.Execution.JobCommandResult!
+EvMa.JobConsole.Execution.IJobExecutor.ClearQueue() -> EvMa.JobConsole.Execution.JobClearQueueResult!
+EvMa.JobConsole.Execution.IJobExecutor.CloseAdmission() -> EvMa.JobConsole.Execution.JobCommandResult!
+EvMa.JobConsole.Execution.IJobExecutor.CloseGroup(EvMa.JobConsole.Execution.JobGroupHandle! handle) -> EvMa.JobConsole.Execution.JobCommandResult!
+EvMa.JobConsole.Execution.IJobExecutor.CloseGroup(System.Guid groupId) -> EvMa.JobConsole.Execution.JobCommandResult!
+EvMa.JobConsole.Execution.IJobExecutor.Completion.get -> System.Threading.Tasks.Task!
+EvMa.JobConsole.Execution.IJobExecutor.CreateGroup(EvMa.JobConsole.Execution.Configuration.JobGroupOptions? options = null) -> EvMa.JobConsole.Execution.JobAdmissionResult<EvMa.JobConsole.Execution.JobGroupHandle!>!
+EvMa.JobConsole.Execution.IJobExecutor.CreateGroupAsync(System.Collections.Generic.IEnumerable<EvMa.JobConsole.Execution.JobOperationBase!>! operations, EvMa.JobConsole.Execution.Configuration.JobGroupOptions? options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<EvMa.JobConsole.Execution.JobAdmissionResult<EvMa.JobConsole.Execution.JobGroupAdmission!>!>!
+EvMa.JobConsole.Execution.IJobExecutor.GetCategorySnapshots() -> System.Collections.Immutable.ImmutableArray<EvMa.JobConsole.Execution.Diagnostics.JobCategorySnapshot!>
+EvMa.JobConsole.Execution.IJobExecutor.GetResourceSnapshots() -> System.Collections.Immutable.ImmutableArray<EvMa.JobConsole.Execution.Diagnostics.JobResourceSnapshot!>
+EvMa.JobConsole.Execution.IJobExecutor.GetSnapshot() -> EvMa.JobConsole.Execution.Diagnostics.JobExecutorSnapshot!
+EvMa.JobConsole.Execution.IJobExecutor.Id.get -> System.Guid
+EvMa.JobConsole.Execution.IJobExecutor.OpenAdmission() -> EvMa.JobConsole.Execution.JobCommandResult!
+EvMa.JobConsole.Execution.IJobExecutor.Pause() -> EvMa.JobConsole.Execution.JobCommandResult!
+EvMa.JobConsole.Execution.IJobExecutor.PauseGroup(EvMa.JobConsole.Execution.JobGroupHandle! handle) -> EvMa.JobConsole.Execution.JobCommandResult!
+EvMa.JobConsole.Execution.IJobExecutor.PauseGroup(System.Guid groupId) -> EvMa.JobConsole.Execution.JobCommandResult!
+EvMa.JobConsole.Execution.IJobExecutor.ReevaluateResourcePolicy() -> EvMa.JobConsole.Execution.JobCommandResult!
+EvMa.JobConsole.Execution.IJobExecutor.Resume() -> EvMa.JobConsole.Execution.JobCommandResult!
+EvMa.JobConsole.Execution.IJobExecutor.ResumeGroup(EvMa.JobConsole.Execution.JobGroupHandle! handle) -> EvMa.JobConsole.Execution.JobCommandResult!
+EvMa.JobConsole.Execution.IJobExecutor.ResumeGroup(System.Guid groupId) -> EvMa.JobConsole.Execution.JobCommandResult!
+EvMa.JobConsole.Execution.IJobExecutor.SetCategoryMaxConcurrency(string! category, int? limit) -> EvMa.JobConsole.Execution.JobCommandResult!
+EvMa.JobConsole.Execution.IJobExecutor.SetMaxConcurrency(int? limit) -> EvMa.JobConsole.Execution.JobCommandResult!
+EvMa.JobConsole.Execution.IJobExecutor.SetPriority(EvMa.JobConsole.Execution.JobOperationHandleBase! handle, int priority) -> EvMa.JobConsole.Execution.JobCommandResult!
+EvMa.JobConsole.Execution.IJobExecutor.SetPriority(System.Guid operationId, int priority) -> EvMa.JobConsole.Execution.JobCommandResult!
+EvMa.JobConsole.Execution.IJobExecutor.SetResourceCapacity(string! resource, long capacity) -> EvMa.JobConsole.Execution.JobCommandResult!
+EvMa.JobConsole.Execution.IJobExecutor.Stop(EvMa.JobConsole.Execution.JobShutdownPolicy policy) -> EvMa.JobConsole.Execution.JobCommandResult!
+EvMa.JobConsole.Execution.IJobExecutor.SubmitAsync(EvMa.JobConsole.Execution.JobOperation! operation, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<EvMa.JobConsole.Execution.JobAdmissionResult<EvMa.JobConsole.Execution.JobOperationHandle!>!>!
+EvMa.JobConsole.Execution.IJobExecutor.SubmitAsync(System.Collections.Generic.IEnumerable<EvMa.JobConsole.Execution.JobOperationBase!>! operations, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<EvMa.JobConsole.Execution.JobAdmissionResult<System.Collections.Immutable.ImmutableArray<EvMa.JobConsole.Execution.JobOperationHandleBase!>>!>!
+EvMa.JobConsole.Execution.IJobExecutor.SubmitAsync<T>(EvMa.JobConsole.Execution.JobOperation<T>! operation, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<EvMa.JobConsole.Execution.JobAdmissionResult<EvMa.JobConsole.Execution.JobOperationHandle<T>!>!>!
+EvMa.JobConsole.Execution.IJobExecutor.SubscribeAsync(EvMa.JobConsole.Execution.Notifications.JobSubscriptionMode mode = EvMa.JobConsole.Execution.Notifications.JobSubscriptionMode.ChangesOnly, int? bufferCapacity = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Collections.Generic.IAsyncEnumerable<EvMa.JobConsole.Execution.Notifications.JobNotification!>!
+EvMa.JobConsole.Execution.IJobExecutor.TryGetCategorySnapshot(string? name, out EvMa.JobConsole.Execution.Diagnostics.JobCategorySnapshot? snapshot) -> bool
+EvMa.JobConsole.Execution.IJobExecutor.TryGetGroupSnapshot(System.Guid id, out EvMa.JobConsole.Execution.Diagnostics.JobGroupSnapshot? snapshot) -> bool
+EvMa.JobConsole.Execution.IJobExecutor.TryGetOperationSnapshot(System.Guid id, out EvMa.JobConsole.Execution.Diagnostics.JobOperationSnapshot? snapshot) -> bool
+EvMa.JobConsole.Execution.IJobExecutor.TryGetResourceSnapshot(string! name, out EvMa.JobConsole.Execution.Diagnostics.JobResourceSnapshot? snapshot) -> bool
+EvMa.JobConsole.Execution.IJobExecutor.WaitForIdleAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+EvMa.JobConsole.Execution.IJobOperationVisitor<TResult>
+EvMa.JobConsole.Execution.IJobOperationVisitor<TResult>.Visit(EvMa.JobConsole.Execution.JobOperation! operation) -> TResult
+EvMa.JobConsole.Execution.IJobOperationVisitor<TResult>.Visit<T>(EvMa.JobConsole.Execution.JobOperation<T>! operation) -> TResult
+EvMa.JobConsole.Execution.JobAdmissionRejection
+EvMa.JobConsole.Execution.JobAdmissionRejection.DependencyId.get -> System.Guid?
+EvMa.JobConsole.Execution.JobAdmissionRejection.GroupId.get -> System.Guid?
+EvMa.JobConsole.Execution.JobAdmissionRejection.JobAdmissionRejection(EvMa.JobConsole.Execution.JobAdmissionRejectionReason reason, System.Guid? operationId = null, System.Guid? groupId = null, System.Guid? dependencyId = null, int? operationIndex = null) -> void
+EvMa.JobConsole.Execution.JobAdmissionRejection.OperationId.get -> System.Guid?
+EvMa.JobConsole.Execution.JobAdmissionRejection.OperationIndex.get -> int?
+EvMa.JobConsole.Execution.JobAdmissionRejection.Reason.get -> EvMa.JobConsole.Execution.JobAdmissionRejectionReason
+EvMa.JobConsole.Execution.JobAdmissionRejectionReason
+EvMa.JobConsole.Execution.JobAdmissionRejectionReason.AdmissionClosed = 0 -> EvMa.JobConsole.Execution.JobAdmissionRejectionReason
+EvMa.JobConsole.Execution.JobAdmissionRejectionReason.AdmissionOrderExhausted = 14 -> EvMa.JobConsole.Execution.JobAdmissionRejectionReason
+EvMa.JobConsole.Execution.JobAdmissionRejectionReason.AdmissionWaiterLimitReached = 4 -> EvMa.JobConsole.Execution.JobAdmissionRejectionReason
+EvMa.JobConsole.Execution.JobAdmissionRejectionReason.ChildRequestLimitReached = 17 -> EvMa.JobConsole.Execution.JobAdmissionRejectionReason
+EvMa.JobConsole.Execution.JobAdmissionRejectionReason.DependencyCycle = 11 -> EvMa.JobConsole.Execution.JobAdmissionRejectionReason
+EvMa.JobConsole.Execution.JobAdmissionRejectionReason.DependencyNotFound = 10 -> EvMa.JobConsole.Execution.JobAdmissionRejectionReason
+EvMa.JobConsole.Execution.JobAdmissionRejectionReason.DuplicateGroupId = 6 -> EvMa.JobConsole.Execution.JobAdmissionRejectionReason
+EvMa.JobConsole.Execution.JobAdmissionRejectionReason.DuplicateOperationId = 5 -> EvMa.JobConsole.Execution.JobAdmissionRejectionReason
+EvMa.JobConsole.Execution.JobAdmissionRejectionReason.DuplicateOperationKey = 7 -> EvMa.JobConsole.Execution.JobAdmissionRejectionReason
+EvMa.JobConsole.Execution.JobAdmissionRejectionReason.ExecutorStopped = 2 -> EvMa.JobConsole.Execution.JobAdmissionRejectionReason
+EvMa.JobConsole.Execution.JobAdmissionRejectionReason.ExecutorStopping = 1 -> EvMa.JobConsole.Execution.JobAdmissionRejectionReason
+EvMa.JobConsole.Execution.JobAdmissionRejectionReason.GroupClosed = 9 -> EvMa.JobConsole.Execution.JobAdmissionRejectionReason
+EvMa.JobConsole.Execution.JobAdmissionRejectionReason.GroupNotFound = 8 -> EvMa.JobConsole.Execution.JobAdmissionRejectionReason
+EvMa.JobConsole.Execution.JobAdmissionRejectionReason.ImmediateExecutionUnavailable = 16 -> EvMa.JobConsole.Execution.JobAdmissionRejectionReason
+EvMa.JobConsole.Execution.JobAdmissionRejectionReason.OverflowPolicyFailed = 13 -> EvMa.JobConsole.Execution.JobAdmissionRejectionReason
+EvMa.JobConsole.Execution.JobAdmissionRejectionReason.OverflowPolicyRejected = 12 -> EvMa.JobConsole.Execution.JobAdmissionRejectionReason
+EvMa.JobConsole.Execution.JobAdmissionRejectionReason.ParentAttemptInactive = 15 -> EvMa.JobConsole.Execution.JobAdmissionRejectionReason
+EvMa.JobConsole.Execution.JobAdmissionRejectionReason.QueueCapacityExceeded = 3 -> EvMa.JobConsole.Execution.JobAdmissionRejectionReason
+EvMa.JobConsole.Execution.JobAdmissionResult<T>
+EvMa.JobConsole.Execution.JobAdmissionResult<T>.IsAccepted.get -> bool
+EvMa.JobConsole.Execution.JobAdmissionResult<T>.Rejection.get -> EvMa.JobConsole.Execution.JobAdmissionRejection?
+EvMa.JobConsole.Execution.JobAdmissionResult<T>.Status.get -> EvMa.JobConsole.Execution.JobAdmissionStatus
+EvMa.JobConsole.Execution.JobAdmissionResult<T>.TryGetValue(out T value) -> bool
+EvMa.JobConsole.Execution.JobAdmissionResult<T>.Value.get -> T
+EvMa.JobConsole.Execution.JobAdmissionStatus
+EvMa.JobConsole.Execution.JobAdmissionStatus.Accepted = 0 -> EvMa.JobConsole.Execution.JobAdmissionStatus
+EvMa.JobConsole.Execution.JobAdmissionStatus.Canceled = 2 -> EvMa.JobConsole.Execution.JobAdmissionStatus
+EvMa.JobConsole.Execution.JobAdmissionStatus.Rejected = 1 -> EvMa.JobConsole.Execution.JobAdmissionStatus
+EvMa.JobConsole.Execution.JobAttemptState
+EvMa.JobConsole.Execution.JobAttemptState.Canceled = 3 -> EvMa.JobConsole.Execution.JobAttemptState
+EvMa.JobConsole.Execution.JobAttemptState.Faulted = 2 -> EvMa.JobConsole.Execution.JobAttemptState
+EvMa.JobConsole.Execution.JobAttemptState.Running = 0 -> EvMa.JobConsole.Execution.JobAttemptState
+EvMa.JobConsole.Execution.JobAttemptState.Succeeded = 1 -> EvMa.JobConsole.Execution.JobAttemptState
+EvMa.JobConsole.Execution.JobAttemptState.TimedOut = 4 -> EvMa.JobConsole.Execution.JobAttemptState
+EvMa.JobConsole.Execution.JobClearQueueResult
+EvMa.JobConsole.Execution.JobClearQueueResult.CanceledCount.get -> long
+EvMa.JobConsole.Execution.JobClearQueueResult.Command.get -> EvMa.JobConsole.Execution.JobCommandResult!
+EvMa.JobConsole.Execution.JobClearQueueResult.JobClearQueueResult(EvMa.JobConsole.Execution.JobCommandResult! command, long canceledCount) -> void
+EvMa.JobConsole.Execution.JobCommandRejectionReason
+EvMa.JobConsole.Execution.JobCommandRejectionReason.ExecutorStopped = 1 -> EvMa.JobConsole.Execution.JobCommandRejectionReason
+EvMa.JobConsole.Execution.JobCommandRejectionReason.ExecutorStopping = 0 -> EvMa.JobConsole.Execution.JobCommandRejectionReason
+EvMa.JobConsole.Execution.JobCommandRejectionReason.GroupClosing = 4 -> EvMa.JobConsole.Execution.JobCommandRejectionReason
+EvMa.JobConsole.Execution.JobCommandRejectionReason.GroupCompleted = 5 -> EvMa.JobConsole.Execution.JobCommandRejectionReason
+EvMa.JobConsole.Execution.JobCommandRejectionReason.OperationCompleted = 3 -> EvMa.JobConsole.Execution.JobCommandRejectionReason
+EvMa.JobConsole.Execution.JobCommandRejectionReason.OperationNotPending = 2 -> EvMa.JobConsole.Execution.JobCommandRejectionReason
+EvMa.JobConsole.Execution.JobCommandRejectionReason.ShutdownPolicyDowngrade = 6 -> EvMa.JobConsole.Execution.JobCommandRejectionReason
+EvMa.JobConsole.Execution.JobCommandResult
+EvMa.JobConsole.Execution.JobCommandResult.Rejection.get -> EvMa.JobConsole.Execution.JobCommandRejectionReason?
+EvMa.JobConsole.Execution.JobCommandResult.Status.get -> EvMa.JobConsole.Execution.JobCommandStatus
+EvMa.JobConsole.Execution.JobCommandStatus
+EvMa.JobConsole.Execution.JobCommandStatus.Applied = 0 -> EvMa.JobConsole.Execution.JobCommandStatus
+EvMa.JobConsole.Execution.JobCommandStatus.NoChange = 1 -> EvMa.JobConsole.Execution.JobCommandStatus
+EvMa.JobConsole.Execution.JobCommandStatus.NotFound = 3 -> EvMa.JobConsole.Execution.JobCommandStatus
+EvMa.JobConsole.Execution.JobCommandStatus.Rejected = 2 -> EvMa.JobConsole.Execution.JobCommandStatus
+EvMa.JobConsole.Execution.JobDependencyOutcome
+EvMa.JobConsole.Execution.JobDependencyOutcome.AcceptedStates.get -> System.Collections.Immutable.ImmutableHashSet<EvMa.JobConsole.Execution.JobOperationState>!
+EvMa.JobConsole.Execution.JobDependencyOutcome.AcceptedStates.init -> void
+EvMa.JobConsole.Execution.JobDependencyOutcome.OperationId.get -> System.Guid
+EvMa.JobConsole.Execution.JobDependencyOutcome.OperationId.init -> void
+EvMa.JobConsole.Execution.JobDependencyOutcome.State.get -> EvMa.JobConsole.Execution.JobOperationState
+EvMa.JobConsole.Execution.JobDependencyOutcome.State.init -> void
+EvMa.JobConsole.Execution.JobExecutionContext
+EvMa.JobConsole.Execution.JobExecutionContext.JobExecutionContext() -> void
+EvMa.JobConsole.Execution.JobExecutor
+EvMa.JobConsole.Execution.JobExecutor.Cancel(EvMa.JobConsole.Execution.JobOperationHandleBase! handle) -> EvMa.JobConsole.Execution.JobCommandResult!
+EvMa.JobConsole.Execution.JobExecutor.Cancel(System.Guid operationId) -> EvMa.JobConsole.Execution.JobCommandResult!
+EvMa.JobConsole.Execution.JobExecutor.CancelGroup(EvMa.JobConsole.Execution.JobGroupHandle! handle) -> EvMa.JobConsole.Execution.JobCommandResult!
+EvMa.JobConsole.Execution.JobExecutor.CancelGroup(System.Guid groupId) -> EvMa.JobConsole.Execution.JobCommandResult!
+EvMa.JobConsole.Execution.JobExecutor.ClearQueue() -> EvMa.JobConsole.Execution.JobClearQueueResult!
+EvMa.JobConsole.Execution.JobExecutor.CloseAdmission() -> EvMa.JobConsole.Execution.JobCommandResult!
+EvMa.JobConsole.Execution.JobExecutor.CloseGroup(EvMa.JobConsole.Execution.JobGroupHandle! handle) -> EvMa.JobConsole.Execution.JobCommandResult!
+EvMa.JobConsole.Execution.JobExecutor.CloseGroup(System.Guid groupId) -> EvMa.JobConsole.Execution.JobCommandResult!
+EvMa.JobConsole.Execution.JobExecutor.Completion.get -> System.Threading.Tasks.Task!
+EvMa.JobConsole.Execution.JobExecutor.CreateGroup(EvMa.JobConsole.Execution.Configuration.JobGroupOptions? options = null) -> EvMa.JobConsole.Execution.JobAdmissionResult<EvMa.JobConsole.Execution.JobGroupHandle!>!
+EvMa.JobConsole.Execution.JobExecutor.CreateGroupAsync(System.Collections.Generic.IEnumerable<EvMa.JobConsole.Execution.JobOperationBase!>! operations, EvMa.JobConsole.Execution.Configuration.JobGroupOptions? options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<EvMa.JobConsole.Execution.JobAdmissionResult<EvMa.JobConsole.Execution.JobGroupAdmission!>!>!
+EvMa.JobConsole.Execution.JobExecutor.DisposeAsync() -> System.Threading.Tasks.ValueTask
+EvMa.JobConsole.Execution.JobExecutor.GetCategorySnapshots() -> System.Collections.Immutable.ImmutableArray<EvMa.JobConsole.Execution.Diagnostics.JobCategorySnapshot!>
+EvMa.JobConsole.Execution.JobExecutor.GetResourceSnapshots() -> System.Collections.Immutable.ImmutableArray<EvMa.JobConsole.Execution.Diagnostics.JobResourceSnapshot!>
+EvMa.JobConsole.Execution.JobExecutor.GetSnapshot() -> EvMa.JobConsole.Execution.Diagnostics.JobExecutorSnapshot!
+EvMa.JobConsole.Execution.JobExecutor.Id.get -> System.Guid
+EvMa.JobConsole.Execution.JobExecutor.JobExecutor(EvMa.JobConsole.Execution.Configuration.JobExecutorOptions? options = null, Microsoft.Extensions.DependencyInjection.IServiceScopeFactory? scopeFactory = null, Microsoft.Extensions.Logging.ILogger<EvMa.JobConsole.Execution.JobExecutor!>? logger = null) -> void
+EvMa.JobConsole.Execution.JobExecutor.OpenAdmission() -> EvMa.JobConsole.Execution.JobCommandResult!
+EvMa.JobConsole.Execution.JobExecutor.Pause() -> EvMa.JobConsole.Execution.JobCommandResult!
+EvMa.JobConsole.Execution.JobExecutor.PauseGroup(EvMa.JobConsole.Execution.JobGroupHandle! handle) -> EvMa.JobConsole.Execution.JobCommandResult!
+EvMa.JobConsole.Execution.JobExecutor.PauseGroup(System.Guid groupId) -> EvMa.JobConsole.Execution.JobCommandResult!
+EvMa.JobConsole.Execution.JobExecutor.ReevaluateResourcePolicy() -> EvMa.JobConsole.Execution.JobCommandResult!
+EvMa.JobConsole.Execution.JobExecutor.Resume() -> EvMa.JobConsole.Execution.JobCommandResult!
+EvMa.JobConsole.Execution.JobExecutor.ResumeGroup(EvMa.JobConsole.Execution.JobGroupHandle! handle) -> EvMa.JobConsole.Execution.JobCommandResult!
+EvMa.JobConsole.Execution.JobExecutor.ResumeGroup(System.Guid groupId) -> EvMa.JobConsole.Execution.JobCommandResult!
+EvMa.JobConsole.Execution.JobExecutor.SetCategoryMaxConcurrency(string! category, int? limit) -> EvMa.JobConsole.Execution.JobCommandResult!
+EvMa.JobConsole.Execution.JobExecutor.SetMaxConcurrency(int? limit) -> EvMa.JobConsole.Execution.JobCommandResult!
+EvMa.JobConsole.Execution.JobExecutor.SetPriority(EvMa.JobConsole.Execution.JobOperationHandleBase! handle, int priority) -> EvMa.JobConsole.Execution.JobCommandResult!
+EvMa.JobConsole.Execution.JobExecutor.SetPriority(System.Guid operationId, int priority) -> EvMa.JobConsole.Execution.JobCommandResult!
+EvMa.JobConsole.Execution.JobExecutor.SetResourceCapacity(string! resource, long capacity) -> EvMa.JobConsole.Execution.JobCommandResult!
+EvMa.JobConsole.Execution.JobExecutor.Stop(EvMa.JobConsole.Execution.JobShutdownPolicy policy) -> EvMa.JobConsole.Execution.JobCommandResult!
+EvMa.JobConsole.Execution.JobExecutor.SubmitAsync(EvMa.JobConsole.Execution.JobOperation! operation, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<EvMa.JobConsole.Execution.JobAdmissionResult<EvMa.JobConsole.Execution.JobOperationHandle!>!>!
+EvMa.JobConsole.Execution.JobExecutor.SubmitAsync(System.Collections.Generic.IEnumerable<EvMa.JobConsole.Execution.JobOperationBase!>! operations, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<EvMa.JobConsole.Execution.JobAdmissionResult<System.Collections.Immutable.ImmutableArray<EvMa.JobConsole.Execution.JobOperationHandleBase!>>!>!
+EvMa.JobConsole.Execution.JobExecutor.SubmitAsync<T>(EvMa.JobConsole.Execution.JobOperation<T>! operation, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<EvMa.JobConsole.Execution.JobAdmissionResult<EvMa.JobConsole.Execution.JobOperationHandle<T>!>!>!
+EvMa.JobConsole.Execution.JobExecutor.SubscribeAsync(EvMa.JobConsole.Execution.Notifications.JobSubscriptionMode mode = EvMa.JobConsole.Execution.Notifications.JobSubscriptionMode.ChangesOnly, int? bufferCapacity = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Collections.Generic.IAsyncEnumerable<EvMa.JobConsole.Execution.Notifications.JobNotification!>!
+EvMa.JobConsole.Execution.JobExecutor.TryGetCategorySnapshot(string? name, out EvMa.JobConsole.Execution.Diagnostics.JobCategorySnapshot? snapshot) -> bool
+EvMa.JobConsole.Execution.JobExecutor.TryGetGroupSnapshot(System.Guid id, out EvMa.JobConsole.Execution.Diagnostics.JobGroupSnapshot? snapshot) -> bool
+EvMa.JobConsole.Execution.JobExecutor.TryGetOperationSnapshot(System.Guid id, out EvMa.JobConsole.Execution.Diagnostics.JobOperationSnapshot? snapshot) -> bool
+EvMa.JobConsole.Execution.JobExecutor.TryGetResourceSnapshot(string! name, out EvMa.JobConsole.Execution.Diagnostics.JobResourceSnapshot? snapshot) -> bool
+EvMa.JobConsole.Execution.JobExecutor.WaitForIdleAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+EvMa.JobConsole.Execution.JobExecutorIdentity
+EvMa.JobConsole.Execution.JobExecutorIdentity.Id.get -> System.Guid
+EvMa.JobConsole.Execution.JobExecutorIdentity.JobExecutorIdentity() -> void
+EvMa.JobConsole.Execution.JobExecutorIdentity.Owns(EvMa.JobConsole.Execution.JobGroupHandle! handle) -> bool
+EvMa.JobConsole.Execution.JobExecutorIdentity.Owns(EvMa.JobConsole.Execution.JobOperationHandleBase! handle) -> bool
+EvMa.JobConsole.Execution.JobExecutorState
+EvMa.JobConsole.Execution.JobExecutorState.Operational = 0 -> EvMa.JobConsole.Execution.JobExecutorState
+EvMa.JobConsole.Execution.JobExecutorState.Stopped = 2 -> EvMa.JobConsole.Execution.JobExecutorState
+EvMa.JobConsole.Execution.JobExecutorState.Stopping = 1 -> EvMa.JobConsole.Execution.JobExecutorState
+EvMa.JobConsole.Execution.JobGroupAdmission
+EvMa.JobConsole.Execution.JobGroupAdmission.Group.get -> EvMa.JobConsole.Execution.JobGroupHandle!
+EvMa.JobConsole.Execution.JobGroupAdmission.JobGroupAdmission(EvMa.JobConsole.Execution.JobGroupHandle! group, System.Collections.Immutable.ImmutableArray<EvMa.JobConsole.Execution.JobOperationHandleBase!> operations) -> void
+EvMa.JobConsole.Execution.JobGroupAdmission.Operations.get -> System.Collections.Immutable.ImmutableArray<EvMa.JobConsole.Execution.JobOperationHandleBase!>
+EvMa.JobConsole.Execution.JobGroupHandle
+EvMa.JobConsole.Execution.JobGroupHandle.Completion.get -> System.Threading.Tasks.Task!
+EvMa.JobConsole.Execution.JobGroupHandle.ExecutorId.get -> System.Guid
+EvMa.JobConsole.Execution.JobGroupHandle.Id.get -> System.Guid
+EvMa.JobConsole.Execution.JobGroupHandle.Snapshot.get -> EvMa.JobConsole.Execution.Diagnostics.JobGroupSnapshot!
+EvMa.JobConsole.Execution.JobGroupHandleSource
+EvMa.JobConsole.Execution.JobGroupHandleSource.Handle.get -> EvMa.JobConsole.Execution.JobGroupHandle!
+EvMa.JobConsole.Execution.JobGroupHandleSource.JobGroupHandleSource(EvMa.JobConsole.Execution.JobExecutorIdentity! identity, EvMa.JobConsole.Execution.Diagnostics.JobGroupSnapshot! initialSnapshot) -> void
+EvMa.JobConsole.Execution.JobGroupHandleSource.TrySetCompleted(EvMa.JobConsole.Execution.Diagnostics.JobGroupSnapshot! snapshot) -> bool
+EvMa.JobConsole.Execution.JobGroupHandleSource.TryUpdateSnapshot(EvMa.JobConsole.Execution.Diagnostics.JobGroupSnapshot! snapshot) -> bool
+EvMa.JobConsole.Execution.JobGroupState
+EvMa.JobConsole.Execution.JobGroupState.Closing = 1 -> EvMa.JobConsole.Execution.JobGroupState
+EvMa.JobConsole.Execution.JobGroupState.Completed = 2 -> EvMa.JobConsole.Execution.JobGroupState
+EvMa.JobConsole.Execution.JobGroupState.Open = 0 -> EvMa.JobConsole.Execution.JobGroupState
+EvMa.JobConsole.Execution.JobOperation
+EvMa.JobConsole.Execution.JobOperation.Execute.get -> System.Func<EvMa.JobConsole.Execution.JobExecutionContext!, System.Threading.Tasks.Task!>!
+EvMa.JobConsole.Execution.JobOperation<T>
+EvMa.JobConsole.Execution.JobOperation<T>.Execute.get -> System.Func<EvMa.JobConsole.Execution.JobExecutionContext!, System.Threading.Tasks.Task<T>!>!
+EvMa.JobConsole.Execution.JobOperationBase
+EvMa.JobConsole.Execution.JobOperationBase.Options.get -> EvMa.JobConsole.Execution.Configuration.JobOperationOptions!
+EvMa.JobConsole.Execution.JobOperationHandle
+EvMa.JobConsole.Execution.JobOperationHandle<T>
+EvMa.JobConsole.Execution.JobOperationHandle<T>.Completion.get -> System.Threading.Tasks.Task<T>!
+EvMa.JobConsole.Execution.JobOperationHandleBase
+EvMa.JobConsole.Execution.JobOperationHandleBase.Completion.get -> System.Threading.Tasks.Task!
+EvMa.JobConsole.Execution.JobOperationHandleBase.ExecutorId.get -> System.Guid
+EvMa.JobConsole.Execution.JobOperationHandleBase.Id.get -> System.Guid
+EvMa.JobConsole.Execution.JobOperationHandleBase.Snapshot.get -> EvMa.JobConsole.Execution.Diagnostics.JobOperationSnapshot!
+EvMa.JobConsole.Execution.JobOperationHandleSource
+EvMa.JobConsole.Execution.JobOperationHandleSource.Handle.get -> EvMa.JobConsole.Execution.JobOperationHandle!
+EvMa.JobConsole.Execution.JobOperationHandleSource.JobOperationHandleSource(EvMa.JobConsole.Execution.JobExecutorIdentity! identity, EvMa.JobConsole.Execution.Diagnostics.JobOperationSnapshot! initialSnapshot) -> void
+EvMa.JobConsole.Execution.JobOperationHandleSource.TrySetCanceled(EvMa.JobConsole.Execution.Diagnostics.JobOperationSnapshot! snapshot, System.Threading.CancellationToken token) -> bool
+EvMa.JobConsole.Execution.JobOperationHandleSource.TrySetException(EvMa.JobConsole.Execution.Diagnostics.JobOperationSnapshot! snapshot, System.Exception! exception) -> bool
+EvMa.JobConsole.Execution.JobOperationHandleSource.TrySetResult(EvMa.JobConsole.Execution.Diagnostics.JobOperationSnapshot! snapshot) -> bool
+EvMa.JobConsole.Execution.JobOperationHandleSource.TrySetSkipped(EvMa.JobConsole.Execution.Diagnostics.JobOperationSnapshot! snapshot, EvMa.JobConsole.Execution.DependencyNotSatisfiedException! exception) -> bool
+EvMa.JobConsole.Execution.JobOperationHandleSource.TrySetTimedOut(EvMa.JobConsole.Execution.Diagnostics.JobOperationSnapshot! snapshot, System.TimeoutException! exception) -> bool
+EvMa.JobConsole.Execution.JobOperationHandleSource.TryUpdateSnapshot(EvMa.JobConsole.Execution.Diagnostics.JobOperationSnapshot! snapshot) -> bool
+EvMa.JobConsole.Execution.JobOperationHandleSource<T>
+EvMa.JobConsole.Execution.JobOperationHandleSource<T>.Handle.get -> EvMa.JobConsole.Execution.JobOperationHandle<T>!
+EvMa.JobConsole.Execution.JobOperationHandleSource<T>.JobOperationHandleSource(EvMa.JobConsole.Execution.JobExecutorIdentity! identity, EvMa.JobConsole.Execution.Diagnostics.JobOperationSnapshot! initialSnapshot) -> void
+EvMa.JobConsole.Execution.JobOperationHandleSource<T>.TrySetCanceled(EvMa.JobConsole.Execution.Diagnostics.JobOperationSnapshot! snapshot, System.Threading.CancellationToken token) -> bool
+EvMa.JobConsole.Execution.JobOperationHandleSource<T>.TrySetException(EvMa.JobConsole.Execution.Diagnostics.JobOperationSnapshot! snapshot, System.Exception! exception) -> bool
+EvMa.JobConsole.Execution.JobOperationHandleSource<T>.TrySetResult(EvMa.JobConsole.Execution.Diagnostics.JobOperationSnapshot! snapshot, T result) -> bool
+EvMa.JobConsole.Execution.JobOperationHandleSource<T>.TrySetSkipped(EvMa.JobConsole.Execution.Diagnostics.JobOperationSnapshot! snapshot, EvMa.JobConsole.Execution.DependencyNotSatisfiedException! exception) -> bool
+EvMa.JobConsole.Execution.JobOperationHandleSource<T>.TrySetTimedOut(EvMa.JobConsole.Execution.Diagnostics.JobOperationSnapshot! snapshot, System.TimeoutException! exception) -> bool
+EvMa.JobConsole.Execution.JobOperationHandleSource<T>.TryUpdateSnapshot(EvMa.JobConsole.Execution.Diagnostics.JobOperationSnapshot! snapshot) -> bool
+EvMa.JobConsole.Execution.JobOperationState
+EvMa.JobConsole.Execution.JobOperationState.Canceled = 4 -> EvMa.JobConsole.Execution.JobOperationState
+EvMa.JobConsole.Execution.JobOperationState.Faulted = 3 -> EvMa.JobConsole.Execution.JobOperationState
+EvMa.JobConsole.Execution.JobOperationState.Pending = 0 -> EvMa.JobConsole.Execution.JobOperationState
+EvMa.JobConsole.Execution.JobOperationState.Running = 1 -> EvMa.JobConsole.Execution.JobOperationState
+EvMa.JobConsole.Execution.JobOperationState.Skipped = 6 -> EvMa.JobConsole.Execution.JobOperationState
+EvMa.JobConsole.Execution.JobOperationState.Succeeded = 2 -> EvMa.JobConsole.Execution.JobOperationState
+EvMa.JobConsole.Execution.JobOperationState.TimedOut = 5 -> EvMa.JobConsole.Execution.JobOperationState
+EvMa.JobConsole.Execution.JobShutdownPolicy
+EvMa.JobConsole.Execution.JobShutdownPolicy.CancelAll = 2 -> EvMa.JobConsole.Execution.JobShutdownPolicy
+EvMa.JobConsole.Execution.JobShutdownPolicy.Drain = 0 -> EvMa.JobConsole.Execution.JobShutdownPolicy
+EvMa.JobConsole.Execution.JobShutdownPolicy.FinishRunning = 1 -> EvMa.JobConsole.Execution.JobShutdownPolicy
+EvMa.JobConsole.Execution.JobTerminationReason
+EvMa.JobConsole.Execution.JobTerminationReason.AttemptTimeout = 7 -> EvMa.JobConsole.Execution.JobTerminationReason
+EvMa.JobConsole.Execution.JobTerminationReason.CancellationRequested = 0 -> EvMa.JobConsole.Execution.JobTerminationReason
+EvMa.JobConsole.Execution.JobTerminationReason.DependencyNotSatisfied = 9 -> EvMa.JobConsole.Execution.JobTerminationReason
+EvMa.JobConsole.Execution.JobTerminationReason.ExternalCancellation = 1 -> EvMa.JobConsole.Execution.JobTerminationReason
+EvMa.JobConsole.Execution.JobTerminationReason.GroupCancellation = 2 -> EvMa.JobConsole.Execution.JobTerminationReason
+EvMa.JobConsole.Execution.JobTerminationReason.InfrastructureFailure = 10 -> EvMa.JobConsole.Execution.JobTerminationReason
+EvMa.JobConsole.Execution.JobTerminationReason.OperationDeadline = 8 -> EvMa.JobConsole.Execution.JobTerminationReason
+EvMa.JobConsole.Execution.JobTerminationReason.QueueCleared = 3 -> EvMa.JobConsole.Execution.JobTerminationReason
+EvMa.JobConsole.Execution.JobTerminationReason.QueueTimeout = 5 -> EvMa.JobConsole.Execution.JobTerminationReason
+EvMa.JobConsole.Execution.JobTerminationReason.Shutdown = 4 -> EvMa.JobConsole.Execution.JobTerminationReason
+EvMa.JobConsole.Execution.JobTerminationReason.StartDeadline = 6 -> EvMa.JobConsole.Execution.JobTerminationReason
+EvMa.JobConsole.Execution.Notifications.JobAdmissionStateChangedNotification
+EvMa.JobConsole.Execution.Notifications.JobAdmissionStateChangedNotification.Executor.get -> EvMa.JobConsole.Execution.Diagnostics.JobExecutorSnapshot!
+EvMa.JobConsole.Execution.Notifications.JobAdmissionStateChangedNotification.Executor.init -> void
+EvMa.JobConsole.Execution.Notifications.JobAttemptCompletedNotification
+EvMa.JobConsole.Execution.Notifications.JobAttemptCompletedNotification.AttemptNumber.get -> int
+EvMa.JobConsole.Execution.Notifications.JobAttemptCompletedNotification.AttemptNumber.init -> void
+EvMa.JobConsole.Execution.Notifications.JobAttemptCompletedNotification.Duration.get -> System.TimeSpan
+EvMa.JobConsole.Execution.Notifications.JobAttemptCompletedNotification.Duration.init -> void
+EvMa.JobConsole.Execution.Notifications.JobAttemptCompletedNotification.Operation.get -> EvMa.JobConsole.Execution.Diagnostics.JobOperationSnapshot!
+EvMa.JobConsole.Execution.Notifications.JobAttemptCompletedNotification.Operation.init -> void
+EvMa.JobConsole.Execution.Notifications.JobAttemptCompletedNotification.State.get -> EvMa.JobConsole.Execution.JobAttemptState
+EvMa.JobConsole.Execution.Notifications.JobAttemptCompletedNotification.State.init -> void
+EvMa.JobConsole.Execution.Notifications.JobAttemptStartedNotification
+EvMa.JobConsole.Execution.Notifications.JobAttemptStartedNotification.Operation.get -> EvMa.JobConsole.Execution.Diagnostics.JobOperationSnapshot!
+EvMa.JobConsole.Execution.Notifications.JobAttemptStartedNotification.Operation.init -> void
+EvMa.JobConsole.Execution.Notifications.JobCancellationRequestedNotification
+EvMa.JobConsole.Execution.Notifications.JobCancellationRequestedNotification.Operation.get -> EvMa.JobConsole.Execution.Diagnostics.JobOperationSnapshot!
+EvMa.JobConsole.Execution.Notifications.JobCancellationRequestedNotification.Operation.init -> void
+EvMa.JobConsole.Execution.Notifications.JobConcurrencyLimitChangedNotification
+EvMa.JobConsole.Execution.Notifications.JobConcurrencyLimitChangedNotification.Category.get -> EvMa.JobConsole.Execution.Diagnostics.JobCategorySnapshot?
+EvMa.JobConsole.Execution.Notifications.JobConcurrencyLimitChangedNotification.Category.init -> void
+EvMa.JobConsole.Execution.Notifications.JobConcurrencyLimitChangedNotification.Executor.get -> EvMa.JobConsole.Execution.Diagnostics.JobExecutorSnapshot!
+EvMa.JobConsole.Execution.Notifications.JobConcurrencyLimitChangedNotification.Executor.init -> void
+EvMa.JobConsole.Execution.Notifications.JobExecutorBecameIdleNotification
+EvMa.JobConsole.Execution.Notifications.JobExecutorBecameIdleNotification.Executor.get -> EvMa.JobConsole.Execution.Diagnostics.JobExecutorSnapshot!
+EvMa.JobConsole.Execution.Notifications.JobExecutorBecameIdleNotification.Executor.init -> void
+EvMa.JobConsole.Execution.Notifications.JobExecutorPauseChangedNotification
+EvMa.JobConsole.Execution.Notifications.JobExecutorPauseChangedNotification.Executor.get -> EvMa.JobConsole.Execution.Diagnostics.JobExecutorSnapshot!
+EvMa.JobConsole.Execution.Notifications.JobExecutorPauseChangedNotification.Executor.init -> void
+EvMa.JobConsole.Execution.Notifications.JobExecutorStateChangedNotification
+EvMa.JobConsole.Execution.Notifications.JobExecutorStateChangedNotification.Executor.get -> EvMa.JobConsole.Execution.Diagnostics.JobExecutorSnapshot!
+EvMa.JobConsole.Execution.Notifications.JobExecutorStateChangedNotification.Executor.init -> void
+EvMa.JobConsole.Execution.Notifications.JobGroupCreatedNotification
+EvMa.JobConsole.Execution.Notifications.JobGroupCreatedNotification.Group.get -> EvMa.JobConsole.Execution.Diagnostics.JobGroupSnapshot!
+EvMa.JobConsole.Execution.Notifications.JobGroupCreatedNotification.Group.init -> void
+EvMa.JobConsole.Execution.Notifications.JobGroupPauseChangedNotification
+EvMa.JobConsole.Execution.Notifications.JobGroupPauseChangedNotification.Group.get -> EvMa.JobConsole.Execution.Diagnostics.JobGroupSnapshot!
+EvMa.JobConsole.Execution.Notifications.JobGroupPauseChangedNotification.Group.init -> void
+EvMa.JobConsole.Execution.Notifications.JobGroupStateChangedNotification
+EvMa.JobConsole.Execution.Notifications.JobGroupStateChangedNotification.Group.get -> EvMa.JobConsole.Execution.Diagnostics.JobGroupSnapshot!
+EvMa.JobConsole.Execution.Notifications.JobGroupStateChangedNotification.Group.init -> void
+EvMa.JobConsole.Execution.Notifications.JobInitialSnapshot
+EvMa.JobConsole.Execution.Notifications.JobInitialSnapshot.Categories.get -> System.Collections.Immutable.ImmutableArray<EvMa.JobConsole.Execution.Diagnostics.JobCategorySnapshot!>
+EvMa.JobConsole.Execution.Notifications.JobInitialSnapshot.Categories.init -> void
+EvMa.JobConsole.Execution.Notifications.JobInitialSnapshot.Executor.get -> EvMa.JobConsole.Execution.Diagnostics.JobExecutorSnapshot!
+EvMa.JobConsole.Execution.Notifications.JobInitialSnapshot.Executor.init -> void
+EvMa.JobConsole.Execution.Notifications.JobInitialSnapshot.Groups.get -> System.Collections.Immutable.ImmutableArray<EvMa.JobConsole.Execution.Diagnostics.JobGroupSnapshot!>
+EvMa.JobConsole.Execution.Notifications.JobInitialSnapshot.Groups.init -> void
+EvMa.JobConsole.Execution.Notifications.JobInitialSnapshot.Operations.get -> System.Collections.Immutable.ImmutableArray<EvMa.JobConsole.Execution.Diagnostics.JobOperationSnapshot!>
+EvMa.JobConsole.Execution.Notifications.JobInitialSnapshot.Operations.init -> void
+EvMa.JobConsole.Execution.Notifications.JobInitialSnapshot.Resources.get -> System.Collections.Immutable.ImmutableArray<EvMa.JobConsole.Execution.Diagnostics.JobResourceSnapshot!>
+EvMa.JobConsole.Execution.Notifications.JobInitialSnapshot.Resources.init -> void
+EvMa.JobConsole.Execution.Notifications.JobInitialSnapshot.SequenceWatermark.get -> long
+EvMa.JobConsole.Execution.Notifications.JobInitialSnapshot.SequenceWatermark.init -> void
+EvMa.JobConsole.Execution.Notifications.JobNotification
+EvMa.JobConsole.Execution.Notifications.JobNotification.ExecutorId.get -> System.Guid
+EvMa.JobConsole.Execution.Notifications.JobNotification.ExecutorId.init -> void
+EvMa.JobConsole.Execution.Notifications.JobNotificationGap
+EvMa.JobConsole.Execution.Notifications.JobNotificationGap.FirstLostSequenceNumber.get -> long
+EvMa.JobConsole.Execution.Notifications.JobNotificationGap.FirstLostSequenceNumber.init -> void
+EvMa.JobConsole.Execution.Notifications.JobNotificationGap.LastLostSequenceNumber.get -> long
+EvMa.JobConsole.Execution.Notifications.JobNotificationGap.LastLostSequenceNumber.init -> void
+EvMa.JobConsole.Execution.Notifications.JobNotificationGap.LostCount.get -> long
+EvMa.JobConsole.Execution.Notifications.JobNotificationGap.LostCount.init -> void
+EvMa.JobConsole.Execution.Notifications.JobOperationAcceptedNotification
+EvMa.JobConsole.Execution.Notifications.JobOperationAcceptedNotification.Operation.get -> EvMa.JobConsole.Execution.Diagnostics.JobOperationSnapshot!
+EvMa.JobConsole.Execution.Notifications.JobOperationAcceptedNotification.Operation.init -> void
+EvMa.JobConsole.Execution.Notifications.JobOperationPriorityChangedNotification
+EvMa.JobConsole.Execution.Notifications.JobOperationPriorityChangedNotification.Operation.get -> EvMa.JobConsole.Execution.Diagnostics.JobOperationSnapshot!
+EvMa.JobConsole.Execution.Notifications.JobOperationPriorityChangedNotification.Operation.init -> void
+EvMa.JobConsole.Execution.Notifications.JobOperationStateChangedNotification
+EvMa.JobConsole.Execution.Notifications.JobOperationStateChangedNotification.Operation.get -> EvMa.JobConsole.Execution.Diagnostics.JobOperationSnapshot!
+EvMa.JobConsole.Execution.Notifications.JobOperationStateChangedNotification.Operation.init -> void
+EvMa.JobConsole.Execution.Notifications.JobQueueEmptiedNotification
+EvMa.JobConsole.Execution.Notifications.JobQueueEmptiedNotification.Executor.get -> EvMa.JobConsole.Execution.Diagnostics.JobExecutorSnapshot!
+EvMa.JobConsole.Execution.Notifications.JobQueueEmptiedNotification.Executor.init -> void
+EvMa.JobConsole.Execution.Notifications.JobResourceCapacityChangedNotification
+EvMa.JobConsole.Execution.Notifications.JobResourceCapacityChangedNotification.Resource.get -> EvMa.JobConsole.Execution.Diagnostics.JobResourceSnapshot!
+EvMa.JobConsole.Execution.Notifications.JobResourceCapacityChangedNotification.Resource.init -> void
+EvMa.JobConsole.Execution.Notifications.JobRetryScheduledNotification
+EvMa.JobConsole.Execution.Notifications.JobRetryScheduledNotification.Operation.get -> EvMa.JobConsole.Execution.Diagnostics.JobOperationSnapshot!
+EvMa.JobConsole.Execution.Notifications.JobRetryScheduledNotification.Operation.init -> void
+EvMa.JobConsole.Execution.Notifications.JobShutdownPolicyChangedNotification
+EvMa.JobConsole.Execution.Notifications.JobShutdownPolicyChangedNotification.Executor.get -> EvMa.JobConsole.Execution.Diagnostics.JobExecutorSnapshot!
+EvMa.JobConsole.Execution.Notifications.JobShutdownPolicyChangedNotification.Executor.init -> void
+EvMa.JobConsole.Execution.Notifications.JobStateChangeNotification
+EvMa.JobConsole.Execution.Notifications.JobStateChangeNotification.OccurredAt.get -> System.DateTimeOffset
+EvMa.JobConsole.Execution.Notifications.JobStateChangeNotification.OccurredAt.init -> void
+EvMa.JobConsole.Execution.Notifications.JobStateChangeNotification.SequenceNumber.get -> long
+EvMa.JobConsole.Execution.Notifications.JobStateChangeNotification.SequenceNumber.init -> void
+EvMa.JobConsole.Execution.Notifications.JobStateChangeNotification.StateVersion.get -> long
+EvMa.JobConsole.Execution.Notifications.JobStateChangeNotification.StateVersion.init -> void
+EvMa.JobConsole.Execution.Notifications.JobSubscriptionMode
+EvMa.JobConsole.Execution.Notifications.JobSubscriptionMode.ChangesOnly = 0 -> EvMa.JobConsole.Execution.Notifications.JobSubscriptionMode
+EvMa.JobConsole.Execution.Notifications.JobSubscriptionMode.SnapshotAndChanges = 1 -> EvMa.JobConsole.Execution.Notifications.JobSubscriptionMode
+EvMa.JobConsole.Execution.Policies.IJobOverflowPolicy
+EvMa.JobConsole.Execution.Policies.IJobOverflowPolicy.Evaluate(EvMa.JobConsole.Execution.Policies.JobOverflowContext! context) -> EvMa.JobConsole.Execution.Policies.JobOverflowDecision
+EvMa.JobConsole.Execution.Policies.IJobResourcePolicy
+EvMa.JobConsole.Execution.Policies.IJobResourcePolicy.Evaluate(EvMa.JobConsole.Execution.Policies.JobResourcePolicyContext! context) -> EvMa.JobConsole.Execution.Policies.JobResourceDecision
+EvMa.JobConsole.Execution.Policies.IJobRetryPolicy
+EvMa.JobConsole.Execution.Policies.IJobRetryPolicy.Evaluate(EvMa.JobConsole.Execution.Policies.JobRetryContext! context) -> EvMa.JobConsole.Execution.Policies.JobRetryDecision!
+EvMa.JobConsole.Execution.Policies.IJobSelectionPolicy
+EvMa.JobConsole.Execution.Policies.IJobSelectionPolicy.Select(EvMa.JobConsole.Execution.Policies.JobSelectionContext! context) -> System.Guid
+EvMa.JobConsole.Execution.Policies.JobAdmissionCandidate
+EvMa.JobConsole.Execution.Policies.JobAdmissionCandidate.Category.get -> string?
+EvMa.JobConsole.Execution.Policies.JobAdmissionCandidate.Category.init -> void
+EvMa.JobConsole.Execution.Policies.JobAdmissionCandidate.GroupId.get -> System.Guid?
+EvMa.JobConsole.Execution.Policies.JobAdmissionCandidate.GroupId.init -> void
+EvMa.JobConsole.Execution.Policies.JobAdmissionCandidate.OperationId.get -> System.Guid
+EvMa.JobConsole.Execution.Policies.JobAdmissionCandidate.OperationId.init -> void
+EvMa.JobConsole.Execution.Policies.JobAdmissionCandidate.Priority.get -> int
+EvMa.JobConsole.Execution.Policies.JobAdmissionCandidate.Priority.init -> void
+EvMa.JobConsole.Execution.Policies.JobAttemptOutcome
+EvMa.JobConsole.Execution.Policies.JobAttemptOutcome.CleanupFailed.get -> bool
+EvMa.JobConsole.Execution.Policies.JobAttemptOutcome.Duration.get -> System.TimeSpan
+EvMa.JobConsole.Execution.Policies.JobAttemptOutcome.Exception.get -> System.Exception?
+EvMa.JobConsole.Execution.Policies.JobAttemptOutcome.HookFailed.get -> bool
+EvMa.JobConsole.Execution.Policies.JobAttemptOutcome.JobAttemptOutcome(EvMa.JobConsole.Execution.JobAttemptState state, System.Exception? exception, bool cleanupFailed, bool hookFailed, System.TimeSpan duration) -> void
+EvMa.JobConsole.Execution.Policies.JobAttemptOutcome.State.get -> EvMa.JobConsole.Execution.JobAttemptState
+EvMa.JobConsole.Execution.Policies.JobExecutionOutcome
+EvMa.JobConsole.Execution.Policies.JobExecutionOutcome.Duration.get -> System.TimeSpan
+EvMa.JobConsole.Execution.Policies.JobExecutionOutcome.Exception.get -> System.Exception?
+EvMa.JobConsole.Execution.Policies.JobExecutionOutcome.JobExecutionOutcome(EvMa.JobConsole.Execution.JobAttemptState state, System.Exception? exception, System.TimeSpan duration) -> void
+EvMa.JobConsole.Execution.Policies.JobExecutionOutcome.State.get -> EvMa.JobConsole.Execution.JobAttemptState
+EvMa.JobConsole.Execution.Policies.JobOverflowContext
+EvMa.JobConsole.Execution.Policies.JobOverflowContext.Executor.get -> EvMa.JobConsole.Execution.Diagnostics.JobExecutorSnapshot!
+EvMa.JobConsole.Execution.Policies.JobOverflowContext.Executor.init -> void
+EvMa.JobConsole.Execution.Policies.JobOverflowContext.Operations.get -> System.Collections.Immutable.ImmutableArray<EvMa.JobConsole.Execution.Policies.JobAdmissionCandidate!>
+EvMa.JobConsole.Execution.Policies.JobOverflowContext.Operations.init -> void
+EvMa.JobConsole.Execution.Policies.JobOverflowContext.RequestedCount.get -> int
+EvMa.JobConsole.Execution.Policies.JobOverflowDecision
+EvMa.JobConsole.Execution.Policies.JobOverflowDecision.Reject = 0 -> EvMa.JobConsole.Execution.Policies.JobOverflowDecision
+EvMa.JobConsole.Execution.Policies.JobOverflowDecision.Wait = 1 -> EvMa.JobConsole.Execution.Policies.JobOverflowDecision
+EvMa.JobConsole.Execution.Policies.JobResourceDecision
+EvMa.JobConsole.Execution.Policies.JobResourceDecision.Allow = 0 -> EvMa.JobConsole.Execution.Policies.JobResourceDecision
+EvMa.JobConsole.Execution.Policies.JobResourceDecision.Defer = 1 -> EvMa.JobConsole.Execution.Policies.JobResourceDecision
+EvMa.JobConsole.Execution.Policies.JobResourcePolicyContext
+EvMa.JobConsole.Execution.Policies.JobResourcePolicyContext.Candidate.get -> EvMa.JobConsole.Execution.Policies.JobSelectionCandidate!
+EvMa.JobConsole.Execution.Policies.JobResourcePolicyContext.Candidate.init -> void
+EvMa.JobConsole.Execution.Policies.JobResourcePolicyContext.Executor.get -> EvMa.JobConsole.Execution.Diagnostics.JobExecutorSnapshot!
+EvMa.JobConsole.Execution.Policies.JobResourcePolicyContext.Executor.init -> void
+EvMa.JobConsole.Execution.Policies.JobResourcePolicyContext.ExistingReservations.get -> System.Collections.Immutable.ImmutableArray<EvMa.JobConsole.Execution.Configuration.JobResourceRequirement!>
+EvMa.JobConsole.Execution.Policies.JobResourcePolicyContext.ExistingReservations.init -> void
+EvMa.JobConsole.Execution.Policies.JobResourcePolicyContext.Resources.get -> System.Collections.Immutable.ImmutableArray<EvMa.JobConsole.Execution.Diagnostics.JobResourceSnapshot!>
+EvMa.JobConsole.Execution.Policies.JobResourcePolicyContext.Resources.init -> void
+EvMa.JobConsole.Execution.Policies.JobRetryContext
+EvMa.JobConsole.Execution.Policies.JobRetryContext.AttemptNumber.get -> int
+EvMa.JobConsole.Execution.Policies.JobRetryContext.AttemptNumber.init -> void
+EvMa.JobConsole.Execution.Policies.JobRetryContext.MaxAttempts.get -> int
+EvMa.JobConsole.Execution.Policies.JobRetryContext.MaxAttempts.init -> void
+EvMa.JobConsole.Execution.Policies.JobRetryContext.OperationId.get -> System.Guid
+EvMa.JobConsole.Execution.Policies.JobRetryContext.OperationId.init -> void
+EvMa.JobConsole.Execution.Policies.JobRetryContext.Outcome.get -> EvMa.JobConsole.Execution.Policies.JobAttemptOutcome!
+EvMa.JobConsole.Execution.Policies.JobRetryContext.Outcome.init -> void
+EvMa.JobConsole.Execution.Policies.JobRetryDecision
+EvMa.JobConsole.Execution.Policies.JobRetryDecision.Delay.get -> System.TimeSpan
+EvMa.JobConsole.Execution.Policies.JobRetryDecision.ShouldRetry.get -> bool
+EvMa.JobConsole.Execution.Policies.JobSelectionCandidate
+EvMa.JobConsole.Execution.Policies.JobSelectionCandidate.AdmissionOrder.get -> long
+EvMa.JobConsole.Execution.Policies.JobSelectionCandidate.AdmissionOrder.init -> void
+EvMa.JobConsole.Execution.Policies.JobSelectionCandidate.Category.get -> string?
+EvMa.JobConsole.Execution.Policies.JobSelectionCandidate.Category.init -> void
+EvMa.JobConsole.Execution.Policies.JobSelectionCandidate.EffectivePriority.get -> long
+EvMa.JobConsole.Execution.Policies.JobSelectionCandidate.EffectivePriority.init -> void
+EvMa.JobConsole.Execution.Policies.JobSelectionCandidate.GroupId.get -> System.Guid?
+EvMa.JobConsole.Execution.Policies.JobSelectionCandidate.GroupId.init -> void
+EvMa.JobConsole.Execution.Policies.JobSelectionCandidate.NextAttemptNumber.get -> int
+EvMa.JobConsole.Execution.Policies.JobSelectionCandidate.NextAttemptNumber.init -> void
+EvMa.JobConsole.Execution.Policies.JobSelectionCandidate.OperationId.get -> System.Guid
+EvMa.JobConsole.Execution.Policies.JobSelectionCandidate.OperationId.init -> void
+EvMa.JobConsole.Execution.Policies.JobSelectionCandidate.Priority.get -> int
+EvMa.JobConsole.Execution.Policies.JobSelectionCandidate.Priority.init -> void
+EvMa.JobConsole.Execution.Policies.JobSelectionCandidate.Resources.get -> System.Collections.Immutable.ImmutableArray<EvMa.JobConsole.Execution.Configuration.JobResourceRequirement!>
+EvMa.JobConsole.Execution.Policies.JobSelectionCandidate.Resources.init -> void
+EvMa.JobConsole.Execution.Policies.JobSelectionCandidate.WaitingTime.get -> System.TimeSpan
+EvMa.JobConsole.Execution.Policies.JobSelectionCandidate.WaitingTime.init -> void
+EvMa.JobConsole.Execution.Policies.JobSelectionContext
+EvMa.JobConsole.Execution.Policies.JobSelectionContext.Candidates.get -> System.Collections.Immutable.ImmutableArray<EvMa.JobConsole.Execution.Policies.JobSelectionCandidate!>
+EvMa.JobConsole.Execution.Policies.JobSelectionContext.Candidates.init -> void
+EvMa.JobConsole.Execution.Policies.JobSelectionContext.Executor.get -> EvMa.JobConsole.Execution.Diagnostics.JobExecutorSnapshot!
+EvMa.JobConsole.Execution.Policies.JobSelectionContext.Executor.init -> void
+abstract EvMa.JobConsole.Execution.JobExecutionContext.AttemptNumber.get -> int
+abstract EvMa.JobConsole.Execution.JobExecutionContext.CancellationToken.get -> System.Threading.CancellationToken
+abstract EvMa.JobConsole.Execution.JobExecutionContext.ExecutorId.get -> System.Guid
+abstract EvMa.JobConsole.Execution.JobExecutionContext.GroupId.get -> System.Guid?
+abstract EvMa.JobConsole.Execution.JobExecutionContext.OperationId.get -> System.Guid
+abstract EvMa.JobConsole.Execution.JobExecutionContext.Services.get -> System.IServiceProvider?
+abstract EvMa.JobConsole.Execution.JobExecutionContext.SubmitChildAsync(EvMa.JobConsole.Execution.JobOperation! operation, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<EvMa.JobConsole.Execution.JobAdmissionResult<EvMa.JobConsole.Execution.JobOperationHandle!>!>!
+abstract EvMa.JobConsole.Execution.JobExecutionContext.SubmitChildAsync<T>(EvMa.JobConsole.Execution.JobOperation<T>! operation, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<EvMa.JobConsole.Execution.JobAdmissionResult<EvMa.JobConsole.Execution.JobOperationHandle<T>!>!>!
+abstract EvMa.JobConsole.Execution.JobExecutionContext.TimeProvider.get -> System.TimeProvider!
+abstract EvMa.JobConsole.Execution.JobExecutionContext.TryGetDependencyResult<T>(EvMa.JobConsole.Execution.JobOperationHandle<T>! dependency, out T result) -> bool
+abstract EvMa.JobConsole.Execution.JobExecutionContext.TryGetDependencyResult<T>(System.Guid dependencyId, out T result) -> bool
+abstract EvMa.JobConsole.Execution.JobExecutionContext.TryStartChildAsync(EvMa.JobConsole.Execution.JobOperation! operation, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<EvMa.JobConsole.Execution.JobAdmissionResult<EvMa.JobConsole.Execution.JobOperationHandle!>!>!
+abstract EvMa.JobConsole.Execution.JobExecutionContext.TryStartChildAsync<T>(EvMa.JobConsole.Execution.JobOperation<T>! operation, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<EvMa.JobConsole.Execution.JobAdmissionResult<EvMa.JobConsole.Execution.JobOperationHandle<T>!>!>!
+abstract EvMa.JobConsole.Execution.JobOperationBase.Accept<TResult>(EvMa.JobConsole.Execution.IJobOperationVisitor<TResult>! visitor) -> TResult
+override EvMa.JobConsole.Execution.JobOperation.Accept<TResult>(EvMa.JobConsole.Execution.IJobOperationVisitor<TResult>! visitor) -> TResult
+override EvMa.JobConsole.Execution.JobOperation<T>.Accept<TResult>(EvMa.JobConsole.Execution.IJobOperationVisitor<TResult>! visitor) -> TResult
+static EvMa.JobConsole.Execution.DependencyInjection.JobExecutorServiceCollectionExtensions.AddJobExecutor(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, System.Action<EvMa.JobConsole.Execution.Configuration.JobExecutorOptions!>! configure) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+static EvMa.JobConsole.Execution.DependencyInjection.JobExecutorServiceCollectionExtensions.AddKeyedJobExecutor(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, object! key, System.Action<EvMa.JobConsole.Execution.Configuration.JobExecutorOptions!>! configure) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+static EvMa.JobConsole.Execution.Diagnostics.JobWaitingDetail.AwaitingDispatch() -> EvMa.JobConsole.Execution.Diagnostics.JobWaitingDetail!
+static EvMa.JobConsole.Execution.Diagnostics.JobWaitingDetail.CategoryConcurrencyLimit(string! category, long limit, long occupied) -> EvMa.JobConsole.Execution.Diagnostics.JobWaitingDetail!
+static EvMa.JobConsole.Execution.Diagnostics.JobWaitingDetail.CategoryRateLimit(string! category) -> EvMa.JobConsole.Execution.Diagnostics.JobWaitingDetail!
+static EvMa.JobConsole.Execution.Diagnostics.JobWaitingDetail.Dependencies(System.Collections.Generic.IEnumerable<System.Guid>! dependencyIds) -> EvMa.JobConsole.Execution.Diagnostics.JobWaitingDetail!
+static EvMa.JobConsole.Execution.Diagnostics.JobWaitingDetail.ExecutorPaused() -> EvMa.JobConsole.Execution.Diagnostics.JobWaitingDetail!
+static EvMa.JobConsole.Execution.Diagnostics.JobWaitingDetail.GlobalConcurrencyLimit(long limit, long occupied) -> EvMa.JobConsole.Execution.Diagnostics.JobWaitingDetail!
+static EvMa.JobConsole.Execution.Diagnostics.JobWaitingDetail.GlobalRateLimit() -> EvMa.JobConsole.Execution.Diagnostics.JobWaitingDetail!
+static EvMa.JobConsole.Execution.Diagnostics.JobWaitingDetail.GroupPaused(System.Guid groupId) -> EvMa.JobConsole.Execution.Diagnostics.JobWaitingDetail!
+static EvMa.JobConsole.Execution.Diagnostics.JobWaitingDetail.MutualExclusion(string! mutexKey) -> EvMa.JobConsole.Execution.Diagnostics.JobWaitingDetail!
+static EvMa.JobConsole.Execution.Diagnostics.JobWaitingDetail.ResourcePolicy() -> EvMa.JobConsole.Execution.Diagnostics.JobWaitingDetail!
+static EvMa.JobConsole.Execution.Diagnostics.JobWaitingDetail.ResourceUnavailable(string! resourceName, long requested, long available) -> EvMa.JobConsole.Execution.Diagnostics.JobWaitingDetail!
+static EvMa.JobConsole.Execution.Diagnostics.JobWaitingDetail.RetryDelay(System.DateTimeOffset until) -> EvMa.JobConsole.Execution.Diagnostics.JobWaitingDetail!
+static EvMa.JobConsole.Execution.Diagnostics.JobWaitingDetail.ScheduledStart(System.DateTimeOffset until) -> EvMa.JobConsole.Execution.Diagnostics.JobWaitingDetail!
+static EvMa.JobConsole.Execution.Diagnostics.JobWaitingDetail.SelectionPolicy() -> EvMa.JobConsole.Execution.Diagnostics.JobWaitingDetail!
+static EvMa.JobConsole.Execution.Diagnostics.JobWaitingDetail.StarvationReservation(System.Guid beneficiaryId) -> EvMa.JobConsole.Execution.Diagnostics.JobWaitingDetail!
+static EvMa.JobConsole.Execution.Hosting.JobExecutorHostingExtensions.AddJobExecutorHosting(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, EvMa.JobConsole.Execution.JobShutdownPolicy shutdownPolicy) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+static EvMa.JobConsole.Execution.Hosting.JobExecutorHostingExtensions.AddKeyedJobExecutorHosting(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, object! key, EvMa.JobConsole.Execution.JobShutdownPolicy shutdownPolicy) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+static EvMa.JobConsole.Execution.JobAdmissionResult<T>.Accepted(T value) -> EvMa.JobConsole.Execution.JobAdmissionResult<T>!
+static EvMa.JobConsole.Execution.JobAdmissionResult<T>.Canceled() -> EvMa.JobConsole.Execution.JobAdmissionResult<T>!
+static EvMa.JobConsole.Execution.JobAdmissionResult<T>.Rejected(EvMa.JobConsole.Execution.JobAdmissionRejection! rejection) -> EvMa.JobConsole.Execution.JobAdmissionResult<T>!
+static EvMa.JobConsole.Execution.JobCommandResult.Applied() -> EvMa.JobConsole.Execution.JobCommandResult!
+static EvMa.JobConsole.Execution.JobCommandResult.NoChange() -> EvMa.JobConsole.Execution.JobCommandResult!
+static EvMa.JobConsole.Execution.JobCommandResult.NotFound() -> EvMa.JobConsole.Execution.JobCommandResult!
+static EvMa.JobConsole.Execution.JobCommandResult.Rejected(EvMa.JobConsole.Execution.JobCommandRejectionReason reason) -> EvMa.JobConsole.Execution.JobCommandResult!
+static EvMa.JobConsole.Execution.JobOperation.Create(System.Action! execute, EvMa.JobConsole.Execution.Configuration.JobOperationOptions? options = null) -> EvMa.JobConsole.Execution.JobOperation!
+static EvMa.JobConsole.Execution.JobOperation.Create(System.Action<EvMa.JobConsole.Execution.JobExecutionContext!>! execute, EvMa.JobConsole.Execution.Configuration.JobOperationOptions? options = null) -> EvMa.JobConsole.Execution.JobOperation!
+static EvMa.JobConsole.Execution.JobOperation.CreateAsync(System.Func<EvMa.JobConsole.Execution.JobExecutionContext!, System.Threading.Tasks.Task!>! execute, EvMa.JobConsole.Execution.Configuration.JobOperationOptions? options = null) -> EvMa.JobConsole.Execution.JobOperation!
+static EvMa.JobConsole.Execution.JobOperation.CreateAsync(System.Func<System.Threading.Tasks.Task!>! execute, EvMa.JobConsole.Execution.Configuration.JobOperationOptions? options = null) -> EvMa.JobConsole.Execution.JobOperation!
+static EvMa.JobConsole.Execution.JobOperation<T>.Create(System.Func<EvMa.JobConsole.Execution.JobExecutionContext!, T>! execute, EvMa.JobConsole.Execution.Configuration.JobOperationOptions? options = null) -> EvMa.JobConsole.Execution.JobOperation<T>!
+static EvMa.JobConsole.Execution.JobOperation<T>.Create(System.Func<T>! execute, EvMa.JobConsole.Execution.Configuration.JobOperationOptions? options = null) -> EvMa.JobConsole.Execution.JobOperation<T>!
+static EvMa.JobConsole.Execution.JobOperation<T>.CreateAsync(System.Func<EvMa.JobConsole.Execution.JobExecutionContext!, System.Threading.Tasks.Task<T>!>! execute, EvMa.JobConsole.Execution.Configuration.JobOperationOptions? options = null) -> EvMa.JobConsole.Execution.JobOperation<T>!
+static EvMa.JobConsole.Execution.JobOperation<T>.CreateAsync(System.Func<System.Threading.Tasks.Task<T>!>! execute, EvMa.JobConsole.Execution.Configuration.JobOperationOptions? options = null) -> EvMa.JobConsole.Execution.JobOperation<T>!
+static EvMa.JobConsole.Execution.Policies.JobRetryDecision.Retry(System.TimeSpan delay) -> EvMa.JobConsole.Execution.Policies.JobRetryDecision!
+static EvMa.JobConsole.Execution.Policies.JobRetryDecision.Stop() -> EvMa.JobConsole.Execution.Policies.JobRetryDecision!
