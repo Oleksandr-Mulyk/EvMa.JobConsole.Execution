@@ -9,7 +9,7 @@
                          },
                          {
                              "path":  ".ci/Run-Checks.ps1",
-                             "sha256":  "d9f1445fae7a23abb7b1fdc23eb3b52971a10f35d0fa3347c851ac5dec739d1b"
+                             "sha256":  "1609db1922510e92ae53d3ec55955ce6ff4e774c88bb98cd59bf9ec1c54aaa2e"
                          },
                          {
                              "path":  ".ci/ScopePolicy.ps1",
@@ -41,7 +41,7 @@
                          },
                          {
                              "path":  ".evma/roles/scaffolding.md",
-                             "sha256":  "1ba80575e66e7063f92e07e6cb59fe3f1f1df50f123a2d661a69f3514aef190a"
+                             "sha256":  "6870db4f2e8c94d68d2b9b3f9cff2ea6af56504cb6d125b961be4a9b509e126a"
                          },
                          {
                              "path":  ".evma/roles/tester.md",
@@ -65,7 +65,7 @@
                          },
                          {
                              "path":  ".github/workflows/bootstrap.yml",
-                             "sha256":  "74bb1089cb34bbd164a97ebe2bb68307272b9ddca68efd64aff2a895a3a5300e"
+                             "sha256":  "53d7818467207fcd0e1dd7f368aac9eb8c1e79b77e6dad6c7624687e51c6356e"
                          },
                          {
                              "path":  ".github/workflows/scope.yml",
@@ -77,7 +77,7 @@
                          },
                          {
                              "path":  "AGENTS.md",
-                             "sha256":  "ab0a9d5976dbae9f7abb96e00f1c61aca73071566439baa54998c6985e5be101"
+                             "sha256":  "ff55fa6d8ac6fb82492d50f2dfbbef61db875f8f01ae6f2c251b3a9be85e6a9e"
                          },
                          {
                              "path":  "Directory.Build.props",
