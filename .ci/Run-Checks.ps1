@@ -59,8 +59,23 @@ foreach ($record in $manifest.managedFiles) {
 }
 if ($seen.Count -eq 0) { throw 'Empty managed configuration manifest.' }
 
+# A tracked, explicit pre-documentation marker is initialized only for new libraries.
+# Its absence is strict (including legacy libraries); documentation acceptance removes it.
+$pendingPath = Join-Path $root 'src/.evma-xml-documentation-pending.md'
+$pending = Test-Path -LiteralPath $pendingPath
+if ($pending) {
+    $item = Get-Item -LiteralPath $pendingPath -Force
+    if ($profile -cne 'library' -or $item.PSIsContainer -or
+        ($item.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0 -or
+        [IO.File]::ReadAllText($pendingPath).Trim() -cne 'XML documentation pending') {
+        throw 'Invalid XML documentation phase marker.'
+    }
+}
+$deferXml = -not $Release -and (
+    ($profile -ceq 'library' -and $pending -and $TaskRole -cin @('none','scaffolding','samples','infrastructure')) -or
+    ($profile -ceq 'application' -and $TaskRole -ceq 'scaffolding'))
 $formatArgs = @('format', "$name.slnx", '--no-restore', '--verify-no-changes')
-if ($TaskRole -ceq 'scaffolding' -and -not $Release) {
+if ($deferXml) {
     $formatArgs += @('--exclude-diagnostics', 'CS1591')
 }
 Write-Host "Canonical checks: Issue #$RequireIssue; role $TaskRole; offline $Offline; release $Release"
@@ -71,7 +86,7 @@ if (-not $PSCmdlet.ShouldProcess($root, 'Restore, build, format and execute nati
 function Invoke-DotnetCheck {
     param([string[]] $Arguments)
     & dotnet @Arguments | Out-Host
-    if ($LASTEXITCODE -ne 0) { throw "dotnet failed: $Arguments" }
+    if ($LASTEXITCODE -ne 0) { throw "dotnet failed: $Arguments (exit code $LASTEXITCODE)" }
 }
 
 # Enumerate only authored source; never count SDK-generated files or reparse-point directories.
@@ -120,8 +135,15 @@ try {
         if ($Offline) { $restoreArgs += @('--source', $packages) }
         Invoke-DotnetCheck $restoreArgs
     }
-    Invoke-DotnetCheck @('build', "$name.slnx", '--no-restore', '-c', 'Release')
+    $buildArgs = @('build', "$name.slnx", '--no-restore', '-c', 'Release')
+    if ($profile -ceq 'library' -and -not $deferXml) {
+        $buildArgs += '-warnaserror:CS1591'
+    }
+    Invoke-DotnetCheck $buildArgs
     Invoke-DotnetCheck $formatArgs
+    if ($TaskRole -ceq 'documentation' -and $pending) {
+        throw 'Final XML documentation task must remove src/.evma-xml-documentation-pending.md in its approved scope.'
+    }
     $folders = @('src', 'tests')
     if ($profile -eq 'library') { $folders += 'samples' }
     foreach ($folder in $folders) {
