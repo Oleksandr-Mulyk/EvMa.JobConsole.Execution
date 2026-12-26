@@ -752,6 +752,8 @@ EvMa.JobConsole.Execution.Policies.JobAdmissionCandidate.OperationId.get -> Syst
 EvMa.JobConsole.Execution.Policies.JobAdmissionCandidate.OperationId.init -> void
 EvMa.JobConsole.Execution.Policies.JobAdmissionCandidate.Priority.get -> int
 EvMa.JobConsole.Execution.Policies.JobAdmissionCandidate.Priority.init -> void
+EvMa.JobConsole.Execution.Policies.JobAdmissionCandidate.Resources.get -> System.Collections.Immutable.ImmutableArray<EvMa.JobConsole.Execution.Configuration.JobResourceRequirement!>
+EvMa.JobConsole.Execution.Policies.JobAdmissionCandidate.Resources.init -> void
 EvMa.JobConsole.Execution.Policies.JobAttemptOutcome
 EvMa.JobConsole.Execution.Policies.JobAttemptOutcome.CleanupFailed.get -> bool
 EvMa.JobConsole.Execution.Policies.JobAttemptOutcome.Duration.get -> System.TimeSpan
@@ -781,8 +783,6 @@ EvMa.JobConsole.Execution.Policies.JobResourcePolicyContext.Candidate.get -> EvM
 EvMa.JobConsole.Execution.Policies.JobResourcePolicyContext.Candidate.init -> void
 EvMa.JobConsole.Execution.Policies.JobResourcePolicyContext.Executor.get -> EvMa.JobConsole.Execution.Diagnostics.JobExecutorSnapshot!
 EvMa.JobConsole.Execution.Policies.JobResourcePolicyContext.Executor.init -> void
-EvMa.JobConsole.Execution.Policies.JobResourcePolicyContext.ExistingReservations.get -> System.Collections.Immutable.ImmutableArray<EvMa.JobConsole.Execution.Configuration.JobResourceRequirement!>
-EvMa.JobConsole.Execution.Policies.JobResourcePolicyContext.ExistingReservations.init -> void
 EvMa.JobConsole.Execution.Policies.JobResourcePolicyContext.Resources.get -> System.Collections.Immutable.ImmutableArray<EvMa.JobConsole.Execution.Diagnostics.JobResourceSnapshot!>
 EvMa.JobConsole.Execution.Policies.JobResourcePolicyContext.Resources.init -> void
 EvMa.JobConsole.Execution.Policies.JobRetryContext
