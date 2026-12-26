@@ -11,17 +11,30 @@ internal static class AlternativeExecutor
 {
     internal static async Task RunAsync()
     {
-        await using IJobExecutor executor = new InlineExecutor();
-        var notice = Output.Accepted(await executor.SubmitAsync(
-            JobOperation.Create(() => Console.WriteLine("Running inline"))));
-        await notice.Completion;
+        await using IJobExecutor executor = new StandaloneExecutor();
+        using var admission = new CancellationTokenSource();
+        var gate = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        try
+        {
+            var notice = Output.Accepted(await executor.SubmitAsync(JobOperation.CreateAsync(
+                context => gate.Task.WaitAsync(TimeSpan.FromSeconds(5), context.CancellationToken)),
+                admission.Token).WaitAsync(TimeSpan.FromSeconds(5)));
+            admission.Cancel();
+            Console.WriteLine($"Still incomplete after admission: {!notice.Completion.IsCompleted}");
+            gate.TrySetResult();
+            await notice.Completion;
+        }
+        finally
+        {
+            gate.TrySetResult();
+        }
         var result = Output.Accepted(await executor.SubmitAsync(JobOperation<int>.Create(() => 42)));
         Console.WriteLine($"Executor owns {result.Id}: {result.ExecutorId == executor.Id}");
         Console.WriteLine($"Typed result: {await result.Completion}");
     }
 
-    // This adapter only runs standalone submissions inline. It has no queue or scheduling policy.
-    private sealed class InlineExecutor : IJobExecutor
+    // This adapter only runs standalone submissions on the thread pool. It has no queue or scheduling policy.
+    private sealed class StandaloneExecutor : IJobExecutor
     {
         private readonly JobExecutorIdentity identity = new();
         private readonly TaskCompletionSource stopped = new(TaskCreationOptions.RunContinuationsAsynchronously);
@@ -60,11 +73,31 @@ internal static class AlternativeExecutor
                 return JobAdmissionResult<THandle>.Canceled();
             }
 
-            var handle = await operation.Accept(new InlineVisitor(identity, token));
+            var options = operation.Options;
+            var retry = options.Retry;
+            var hooks = options.Hooks;
+            if (options.GetType() != typeof(JobOperationOptions) || options.Id != null ||
+                options.GroupId != null || options.Priority != 0 || options.Category != null ||
+                options.DuplicateKey != null || options.MutexKey != null || options.Resources.Any() ||
+                options.Dependencies.Any() || options.DependencyMode != default ||
+                options.UnsatisfiedDependencyPolicy != default || options.ResourceOwnership != default ||
+                options.NotBefore != null || options.StartDeadline != null || options.OperationDeadline != null ||
+                options.QueueTimeout != null || options.AttemptTimeout != null || options.TaskScheduler != null ||
+                options.ContextFlow != null || retry.MaxAttempts != 1 || retry.Policy != null ||
+                retry.DelayMode != default || retry.Delay != default || retry.MaxDelay != TimeSpan.MaxValue ||
+                retry.Jitter != default || retry.RetryTimeouts || retry.RetryCleanupFailures ||
+                retry.RetryHookFailures || hooks.BeforeExecution.Any() || hooks.AfterSuccess.Any() ||
+                hooks.AfterFailure.Any() || hooks.AfterTimeout.Any() || hooks.AfterCancellation.Any())
+            {
+                throw Unsupported();
+            }
+
+            var handle = await operation.Accept(new StandaloneVisitor(identity, options.CancellationToken));
             return JobAdmissionResult<THandle>.Accepted((THandle)handle);
         }
 
-        private static NotSupportedException Unsupported() => new("Only standalone inline submissions are supported.");
+        private static NotSupportedException Unsupported() =>
+            new("Only single submissions with default options and optional cancellation are supported.");
 
         public JobAdmissionResult<JobGroupHandle> CreateGroup(JobGroupOptions? options = null) =>
             throw Unsupported();
@@ -172,34 +205,36 @@ internal static class AlternativeExecutor
             throw Unsupported();
     }
 
-    private sealed class InlineVisitor(JobExecutorIdentity identity, CancellationToken token)
+    private sealed class StandaloneVisitor(JobExecutorIdentity identity, CancellationToken token)
         : IJobOperationVisitor<Task<JobOperationHandleBase>>
     {
-        public async Task<JobOperationHandleBase> Visit(JobOperation operation)
+        public Task<JobOperationHandleBase> Visit(JobOperation operation)
         {
             var initial = CreateSnapshot();
             var source = new JobOperationHandleSource(identity, initial);
-            await ExecuteAsync(
+            _ = Task.Run(() => ExecuteAsync(
                 initial,
+                snapshot => source.TryUpdateSnapshot(snapshot),
                 operation.Execute,
                 snapshot => source.TrySetResult(snapshot),
                 (snapshot, exception) => source.TrySetException(snapshot, exception),
-                snapshot => source.TrySetCanceled(snapshot, token));
-            return source.Handle;
+                snapshot => source.TrySetCanceled(snapshot, token)));
+            return Task.FromResult<JobOperationHandleBase>(source.Handle);
         }
 
-        public async Task<JobOperationHandleBase> Visit<T>(JobOperation<T> operation)
+        public Task<JobOperationHandleBase> Visit<T>(JobOperation<T> operation)
         {
             var initial = CreateSnapshot();
             var source = new JobOperationHandleSource<T>(identity, initial);
             T? result = default;
-            await ExecuteAsync(
+            _ = Task.Run(() => ExecuteAsync(
                 initial,
+                snapshot => source.TryUpdateSnapshot(snapshot),
                 async context => result = await operation.Execute(context),
                 snapshot => source.TrySetResult(snapshot, result!),
                 (snapshot, exception) => source.TrySetException(snapshot, exception),
-                snapshot => source.TrySetCanceled(snapshot, token));
-            return source.Handle;
+                snapshot => source.TrySetCanceled(snapshot, token)));
+            return Task.FromResult<JobOperationHandleBase>(source.Handle);
         }
 
         private JobOperationSnapshot CreateSnapshot()
@@ -209,29 +244,39 @@ internal static class AlternativeExecutor
             {
                 ExecutorId = identity.Id,
                 OperationId = Guid.NewGuid(),
-                State = JobOperationState.Running,
-                AttemptNumber = 1,
+                State = JobOperationState.Pending,
                 MaxAttempts = 1,
                 AcceptedAt = now,
-                FirstStartedAt = now,
-                LastAttemptStartedAt = now,
                 CapturedAt = now,
             };
         }
 
         private async Task ExecuteAsync(
             JobOperationSnapshot initial,
+            Action<JobOperationSnapshot> publish,
             Func<JobExecutionContext, Task> execute,
             Action<JobOperationSnapshot> succeed,
             Action<JobOperationSnapshot, Exception> fault,
             Action<JobOperationSnapshot> cancel)
         {
-            var context = new InlineContext(identity.Id, initial.OperationId, token);
+            var start = TimeProvider.System.GetUtcNow();
+            initial = initial with
+            {
+                State = JobOperationState.Running,
+                AttemptNumber = 1,
+                StateVersion = 1,
+                FirstStartedAt = start,
+                LastAttemptStartedAt = start,
+                CapturedAt = start,
+            };
+            publish(initial);
+            var context = new StandaloneContext(identity.Id, initial.OperationId, token);
             try
             {
                 await execute(context);
             }
-            catch (OperationCanceledException) when (token.IsCancellationRequested)
+            catch (OperationCanceledException error) when
+                (token.IsCancellationRequested && error.CancellationToken == token)
             {
                 cancel(Finish(JobOperationState.Canceled) with
                 {
@@ -251,12 +296,12 @@ internal static class AlternativeExecutor
             JobOperationSnapshot Finish(JobOperationState state)
             {
                 var now = TimeProvider.System.GetUtcNow();
-                return initial with { State = state, CompletedAt = now, CapturedAt = now, StateVersion = 1 };
+                return initial with { State = state, CompletedAt = now, CapturedAt = now, StateVersion = 2 };
             }
         }
     }
 
-    private sealed class InlineContext(Guid executorId, Guid operationId, CancellationToken token)
+    private sealed class StandaloneContext(Guid executorId, Guid operationId, CancellationToken token)
         : JobExecutionContext
     {
         public override Guid ExecutorId => executorId;

@@ -17,14 +17,25 @@ internal static class RateLimiting
 
         foreach (var limit in limits)
         {
-            await using var executor = new JobExecutor(
-                new JobExecutorOptions { MaxConcurrency = 2, RateLimit = limit });
-            var clock = System.Diagnostics.Stopwatch.StartNew();
-            var operation = new Func<JobOperation>(() => JobOperation.Create(
-                () => Console.WriteLine($"{limit.GetType().Name}: started at {clock.ElapsedMilliseconds} ms")));
-            var first = Output.Accepted(await executor.SubmitAsync(operation()));
-            var second = Output.Accepted(await executor.SubmitAsync(operation()));
-            await Task.WhenAll(first.Completion, second.Completion);
+            foreach (var global in new[] { true, false })
+            {
+                await using var executor = new JobExecutor(
+                    new JobExecutorOptions
+                    {
+                        MaxConcurrency = 3,
+                        RateLimit = global ? limit : null,
+                        Categories = [new JobCategoryOptions { Name = "export", RateLimit = global ? null : limit }],
+                    });
+                var clock = System.Diagnostics.Stopwatch.StartNew();
+                JobOperation Start(string category) => JobOperation.Create(
+                    () => Console.WriteLine(
+                        $"{limit.GetType().Name} global={global} {category}: {clock.ElapsedMilliseconds}"),
+                    new() { Category = category });
+                var first = Output.Accepted(await executor.SubmitAsync(Start("export")));
+                var second = Output.Accepted(await executor.SubmitAsync(Start("export")));
+                var other = Output.Accepted(await executor.SubmitAsync(Start("import")));
+                await Task.WhenAll(first.Completion, second.Completion, other.Completion);
+            }
         }
     }
 }

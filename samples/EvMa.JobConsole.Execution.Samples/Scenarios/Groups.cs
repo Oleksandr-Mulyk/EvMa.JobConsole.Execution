@@ -1,3 +1,4 @@
+using EvMa.JobConsole.Execution.Configuration;
 using EvMa.JobConsole.Execution.Samples.Support;
 
 namespace EvMa.JobConsole.Execution.Samples.Scenarios;
@@ -12,8 +13,13 @@ internal static class Groups
         Output.Command(executor.CloseGroup(empty));
         await empty.Completion;
 
+        Output.Command(executor.Pause());
         var group = Output.Accepted(await executor.CreateGroupAsync(
-            [JobOperation.Create(() => Console.WriteLine("Opened batch"))]));
+            [JobOperation.Create(() => Console.WriteLine("Opened batch")), JobOperation<int>.Create(() => 7)]));
+        Output.Command(executor.PauseGroup(group.Group));
+        Output.Command(executor.Resume());
+        Console.WriteLine($"Paused members: {group.Operations.Count(item => !item.Completion.IsCompleted)}");
+        Output.Command(executor.ResumeGroup(group.Group));
         var total = Output.Accepted(await executor.SubmitAsync(
             JobOperation<int>.Create(() => 24, new() { GroupId = group.Group.Id })));
         Output.Command(executor.CloseGroup(group.Group));
@@ -32,5 +38,23 @@ internal static class Groups
         Output.Command(executor.CloseGroup(canceled.Group));
         await canceled.Group.Completion;
         await Output.TerminalAsync(canceled.Operations[0]);
+        await using var serial = new JobExecutor(new() { MaxConcurrency = 1 });
+        Output.Command(serial.Pause());
+        var batch = Output.Accepted(await serial.CreateGroupAsync(
+            [JobOperation.Create(() => throw new IOException("Batch failed")),
+             JobOperation<int>.Create(() => 99)],
+            new() { FailurePolicy = JobGroupFailurePolicy.CancelRemaining }));
+        Output.Command(serial.CloseGroup(batch.Group));
+        Output.Command(serial.Resume());
+        try
+        {
+            await batch.Operations[0].Completion;
+        }
+        catch (IOException)
+        {
+            Console.WriteLine("First member failed.");
+        }
+
+        await Output.TerminalAsync(batch.Operations[1]);
     }
 }

@@ -12,14 +12,17 @@ internal static class QueueAndPriorities
             MaxConcurrency = 1,
             QueueCapacity = 3,
             StarvationMode = JobStarvationMode.Aging,
-            AgingInterval = TimeSpan.FromSeconds(1),
+            AgingInterval = TimeSpan.FromMilliseconds(100),
         });
         Output.Command(executor.Pause());
         var routine = Output.Accepted(await executor.SubmitAsync(
             JobOperation.Create(() => Console.WriteLine("Started routine"), new() { Priority = 1 })));
+        Output.Command(executor.SetPriority(routine, 4));
+        // Accumulate several aging intervals before admitting the higher base priority.
+        await Task.Delay(TimeSpan.FromMilliseconds(500));
         var urgent = Output.Accepted(await executor.SubmitAsync(
             JobOperation.Create(() => Console.WriteLine("Started urgent"), new() { Priority = 5 })));
-        Output.Command(executor.SetPriority(routine, 9));
+
         Console.WriteLine($"Queued: {executor.GetSnapshot().PendingCount}");
         Output.Command(executor.Resume());
         await Task.WhenAll(routine.Completion, urgent.Completion);

@@ -25,5 +25,24 @@ internal static class AdmissionAndDuplicates
         using var canceled = new CancellationTokenSource();
         canceled.Cancel();
         Output.Admission(await executor.SubmitAsync(first, canceled.Token));
+        Output.Command(executor.Resume());
+        await Output.Accepted(await executor.SubmitAsync(first)).Completion;
+        await Output.Accepted(await executor.SubmitAsync(
+            JobOperation.Create(() => Console.WriteLine("Reused daily"), new() { DuplicateKey = "daily" }))).Completion;
+
+        await using var waiting = new JobExecutor(new JobExecutorOptions
+        {
+            QueueCapacity = 1,
+            OverflowMode = JobOverflowMode.Wait,
+        });
+        Output.Command(waiting.Pause());
+        var queued = Output.Accepted(await waiting.SubmitAsync(JobOperation.Create(() => { })));
+        using var request = new CancellationTokenSource();
+        var pending = waiting.SubmitAsync(JobOperation.Create(() => { }), request.Token);
+        Console.WriteLine($"Waiting for capacity: {!pending.IsCompleted}");
+        request.Cancel();
+        Output.Admission(await pending.WaitAsync(TimeSpan.FromSeconds(5)));
+        Output.Command(waiting.Resume());
+        await queued.Completion;
     }
 }
