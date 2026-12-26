@@ -11,7 +11,4 @@ public sealed record JobResourcePolicyContext
     public required JobSelectionCandidate Candidate { get; init; }
 
     public ImmutableArray<JobResourceSnapshot> Resources { get; init; } = ImmutableArray<JobResourceSnapshot>.Empty;
-
-    public ImmutableArray<JobResourceRequirement> ExistingReservations { get; init; } =
-        ImmutableArray<JobResourceRequirement>.Empty;
 }
