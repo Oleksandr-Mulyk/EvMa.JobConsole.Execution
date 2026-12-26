@@ -4,6 +4,7 @@
     <IsPackable>false</IsPackable>
   </PropertyGroup>
   <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
     <ProjectReference Include="../../src/EvMa.JobConsole.Execution/EvMa.JobConsole.Execution.csproj" />
   </ItemGroup>
 </Project>
