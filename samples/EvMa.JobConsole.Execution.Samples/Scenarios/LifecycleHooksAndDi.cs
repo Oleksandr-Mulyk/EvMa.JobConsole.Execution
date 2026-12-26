@@ -13,7 +13,6 @@ internal static class LifecycleHooksAndDi
         await using var provider = services.BuildServiceProvider();
         await using var executor = new JobExecutor(new JobExecutorOptions
         {
-            Resources = [new JobResourceOptions { Name = "connection", Capacity = 1 }],
             Hooks = new JobLifecycleHooks
             {
                 BeforeExecution = [context =>
@@ -32,23 +31,18 @@ internal static class LifecycleHooksAndDi
             },
         }, provider.GetRequiredService<IServiceScopeFactory>());
 
-        foreach (var ownership in new[] { JobResourceOwnership.Attempt, JobResourceOwnership.Operation })
+        var operation = JobOperation.Create(context =>
         {
-            var operation = JobOperation.Create(context =>
+            Console.WriteLine($"Attempt {context.AttemptNumber}: {GetService(context).Id}");
+            if (context.AttemptNumber == 1)
             {
-                Console.WriteLine($"{ownership} attempt {context.AttemptNumber}: {GetService(context).Id}");
-                if (context.AttemptNumber == 1)
-                {
-                    throw new IOException("Retry in a fresh scope.");
-                }
-            }, new()
-            {
-                Resources = [new JobResourceRequirement("connection", 1)],
-                Retry = new() { MaxAttempts = 2 },
-                ResourceOwnership = ownership,
-            });
-            await Output.Accepted(await executor.SubmitAsync(operation)).Completion;
-        }
+                throw new IOException("Retry in a fresh scope.");
+            }
+        }, new()
+        {
+            Retry = new() { MaxAttempts = 2 },
+        });
+        await Output.Accepted(await executor.SubmitAsync(operation)).Completion;
 
         using var external = new CancellationTokenSource();
         var started = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
