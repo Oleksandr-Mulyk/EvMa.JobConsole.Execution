@@ -17,7 +17,7 @@ internal static class AlternativeExecutor
         try
         {
             var notice = Output.Accepted(await executor.SubmitAsync(JobOperation.CreateAsync(
-                context => gate.Task.WaitAsync(TimeSpan.FromSeconds(5), context.CancellationToken)),
+                context => gate.Task.WaitAsync(context.CancellationToken)),
                 admission.Token).WaitAsync(TimeSpan.FromSeconds(5)));
             admission.Cancel();
             Console.WriteLine($"Still incomplete after admission: {!notice.Completion.IsCompleted}");
