@@ -7,6 +7,8 @@ internal static class Groups
 {
     internal static async Task RunAsync()
     {
+        await VerifyAtomicRejectionAsync();
+
         await using var executor = new JobExecutor();
         var empty = Output.Accepted(executor.CreateGroup());
         Console.WriteLine($"Open empty group completed: {empty.Completion.IsCompleted}");
@@ -56,5 +58,34 @@ internal static class Groups
         }
 
         await Output.TerminalAsync(batch.Operations[1]);
+    }
+
+    private static async Task VerifyAtomicRejectionAsync()
+    {
+        await using var executor = new JobExecutor(new()
+        {
+            QueueCapacity = 1,
+            OverflowMode = JobOverflowMode.Reject,
+        });
+        Output.Command(executor.Pause());
+        var firstId = Guid.NewGuid();
+        var secondId = Guid.NewGuid();
+        var groupId = Guid.NewGuid();
+        var admission = await executor.CreateGroupAsync(
+            [JobOperation.Create(() => Console.WriteLine("First member"), new() { Id = firstId }),
+             JobOperation<int>.Create(() => 42, new() { Id = secondId })],
+            new() { Id = groupId });
+        Output.Admission(admission);
+
+        var firstPresent = executor.TryGetOperationSnapshot(firstId, out _);
+        var secondPresent = executor.TryGetOperationSnapshot(secondId, out _);
+        var groupPresent = executor.TryGetGroupSnapshot(groupId, out _);
+        Console.WriteLine($"Present after batch: first={firstPresent}, second={secondPresent}, group={groupPresent}");
+        if (admission.Status != JobAdmissionStatus.Rejected ||
+            admission.Rejection?.Reason != JobAdmissionRejectionReason.QueueCapacityExceeded ||
+            firstPresent || secondPresent || groupPresent)
+        {
+            throw new InvalidOperationException("Expected atomic rejection with only one queue slot available.");
+        }
     }
 }
