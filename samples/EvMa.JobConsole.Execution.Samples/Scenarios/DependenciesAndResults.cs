@@ -30,6 +30,19 @@ internal static class DependenciesAndResults
             Console.WriteLine("Input failed.");
         }
 
+        var report = JobOperation.Create(() => Console.WriteLine($"Input finished: {failed.Snapshot.State}"), new()
+        {
+            Dependencies = [new JobDependency(failed,
+            [
+                JobOperationState.Succeeded,
+                JobOperationState.Faulted,
+                JobOperationState.Canceled,
+                JobOperationState.TimedOut,
+                JobOperationState.Skipped,
+            ])],
+        });
+        await Output.Accepted(await executor.SubmitAsync(report)).Completion;
+
         var recovery = JobOperation.Create(() => Console.WriteLine("Recovering"), new()
         {
             Dependencies = [new JobDependency(failed, [JobOperationState.Faulted])],
