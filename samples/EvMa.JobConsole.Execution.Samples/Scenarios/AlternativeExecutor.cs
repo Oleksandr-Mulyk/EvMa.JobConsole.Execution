@@ -76,7 +76,8 @@ internal static class AlternativeExecutor
             var options = operation.Options;
             var retry = options.Retry;
             var hooks = options.Hooks;
-            if (options.GetType() != typeof(JobOperationOptions) || options.Id != null ||
+            if (options.CancellationToken.CanBeCanceled ||
+                options.GetType() != typeof(JobOperationOptions) || options.Id != null ||
                 options.GroupId != null || options.Priority != 0 || options.Category != null ||
                 options.DuplicateKey != null || options.MutexKey != null || options.Resources.Any() ||
                 options.Dependencies.Any() || options.DependencyMode != default ||
@@ -92,12 +93,12 @@ internal static class AlternativeExecutor
                 throw Unsupported();
             }
 
-            var handle = await operation.Accept(new StandaloneVisitor(identity, options.CancellationToken));
+            var handle = await operation.Accept(new StandaloneVisitor(identity));
             return JobAdmissionResult<THandle>.Accepted((THandle)handle);
         }
 
         private static NotSupportedException Unsupported() =>
-            new("Only single submissions with default options and optional cancellation are supported.");
+            new("Only single submissions with default options and optional admission cancellation are supported.");
 
         public JobAdmissionResult<JobGroupHandle> CreateGroup(JobGroupOptions? options = null) =>
             throw Unsupported();
@@ -205,7 +206,7 @@ internal static class AlternativeExecutor
             throw Unsupported();
     }
 
-    private sealed class StandaloneVisitor(JobExecutorIdentity identity, CancellationToken token)
+    private sealed class StandaloneVisitor(JobExecutorIdentity identity)
         : IJobOperationVisitor<Task<JobOperationHandleBase>>
     {
         public Task<JobOperationHandleBase> Visit(JobOperation operation)
@@ -217,8 +218,7 @@ internal static class AlternativeExecutor
                 snapshot => source.TryUpdateSnapshot(snapshot),
                 operation.Execute,
                 snapshot => source.TrySetResult(snapshot),
-                (snapshot, exception) => source.TrySetException(snapshot, exception),
-                snapshot => source.TrySetCanceled(snapshot, token)));
+                (snapshot, exception) => source.TrySetException(snapshot, exception)));
             return Task.FromResult<JobOperationHandleBase>(source.Handle);
         }
 
@@ -232,8 +232,7 @@ internal static class AlternativeExecutor
                 snapshot => source.TryUpdateSnapshot(snapshot),
                 async context => result = await operation.Execute(context),
                 snapshot => source.TrySetResult(snapshot, result!),
-                (snapshot, exception) => source.TrySetException(snapshot, exception),
-                snapshot => source.TrySetCanceled(snapshot, token)));
+                (snapshot, exception) => source.TrySetException(snapshot, exception)));
             return Task.FromResult<JobOperationHandleBase>(source.Handle);
         }
 
@@ -256,8 +255,7 @@ internal static class AlternativeExecutor
             Action<JobOperationSnapshot> publish,
             Func<JobExecutionContext, Task> execute,
             Action<JobOperationSnapshot> succeed,
-            Action<JobOperationSnapshot, Exception> fault,
-            Action<JobOperationSnapshot> cancel)
+            Action<JobOperationSnapshot, Exception> fault)
         {
             var start = TimeProvider.System.GetUtcNow();
             initial = initial with
@@ -270,20 +268,10 @@ internal static class AlternativeExecutor
                 CapturedAt = start,
             };
             publish(initial);
-            var context = new StandaloneContext(identity.Id, initial.OperationId, token);
+            var context = new StandaloneContext(identity.Id, initial.OperationId);
             try
             {
                 await execute(context);
-            }
-            catch (OperationCanceledException error) when
-                (token.IsCancellationRequested && error.CancellationToken == token)
-            {
-                cancel(Finish(JobOperationState.Canceled) with
-                {
-                    IsCancellationRequested = true,
-                    PrimaryReason = JobTerminationReason.ExternalCancellation,
-                });
-                return;
             }
             catch (Exception exception)
             {
@@ -301,7 +289,7 @@ internal static class AlternativeExecutor
         }
     }
 
-    private sealed class StandaloneContext(Guid executorId, Guid operationId, CancellationToken token)
+    private sealed class StandaloneContext(Guid executorId, Guid operationId)
         : JobExecutionContext
     {
         public override Guid ExecutorId => executorId;
@@ -312,7 +300,7 @@ internal static class AlternativeExecutor
 
         public override int AttemptNumber => 1;
 
-        public override CancellationToken CancellationToken => token;
+        public override CancellationToken CancellationToken => CancellationToken.None;
 
         public override TimeProvider TimeProvider => TimeProvider.System;
 
