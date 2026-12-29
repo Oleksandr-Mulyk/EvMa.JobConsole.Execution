@@ -93,6 +93,11 @@ internal static class AlternativeExecutor
                 throw Unsupported();
             }
 
+            if (token.IsCancellationRequested)
+            {
+                return JobAdmissionResult<THandle>.Canceled();
+            }
+
             var handle = await operation.Accept(new StandaloneVisitor(identity));
             return JobAdmissionResult<THandle>.Accepted((THandle)handle);
         }
