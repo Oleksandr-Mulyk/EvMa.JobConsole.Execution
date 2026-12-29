@@ -8,19 +8,31 @@ internal static class FailureAndRetries
     internal static async Task RunAsync()
     {
         await using var executor = new JobExecutor();
-        var exhausted = Output.Accepted(await executor.SubmitAsync(JobOperation.Create(
-            () => throw new IOException("Persistent failure"), new() { Retry = new() { MaxAttempts = 2 } })));
-        var independent = Output.Accepted(await executor.SubmitAsync(JobOperation.Create(() => { })));
+        using var limit = new CancellationTokenSource(TimeSpan.FromSeconds(10));
         try
         {
-            await exhausted.Completion;
-        }
-        catch (IOException)
-        {
-            Console.WriteLine($"Failed after {exhausted.Snapshot.AttemptNumber} attempts");
-        }
+            var exhausted = Output.Accepted(await executor.SubmitAsync(JobOperation.Create(
+                () => throw new IOException("Persistent failure"),
+                new() { CancellationToken = limit.Token, Retry = new() { MaxAttempts = 2 } }), limit.Token));
+            var independent = Output.Accepted(await executor.SubmitAsync(JobOperation.Create(
+                () => { }, new() { CancellationToken = limit.Token }), limit.Token));
+            try
+            {
+                await exhausted.Completion.WaitAsync(limit.Token);
+            }
+            catch (IOException)
+            {
+                Console.WriteLine($"Failed after {exhausted.Snapshot.AttemptNumber} attempts");
+            }
 
-        await Output.TerminalAsync(independent);
+            await independent.Completion.WaitAsync(limit.Token);
+            await Output.TerminalAsync(independent);
+        }
+        catch
+        {
+            CancelAfterFailure(limit);
+            throw;
+        }
         await CompareOwnershipAsync(JobResourceOwnership.Attempt);
         await CompareOwnershipAsync(JobResourceOwnership.Operation);
     }
@@ -106,10 +118,26 @@ internal static class FailureAndRetries
 
             Console.WriteLine($"{handle.Id}: {await handle.Completion.WaitAsync(limit.Token)}");
         }
+        catch
+        {
+            CancelAfterFailure(limit);
+            throw;
+        }
         finally
         {
             fail.TrySetResult();
+        }
+    }
+
+    private static void CancelAfterFailure(CancellationTokenSource limit)
+    {
+        try
+        {
             limit.Cancel();
+        }
+        catch (AggregateException error)
+        {
+            Console.Error.WriteLine($"Cancellation callbacks failed: {error.Message}");
         }
     }
 }
